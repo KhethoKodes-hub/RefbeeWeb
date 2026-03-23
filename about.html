@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refbee Consulting | About Us</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #060f1e;
+      --navy-mid: #0d1f3c;
+      --navy-light: #122d52;
+      --blue: #1a4fa0;
+      --blue-bright: #2563eb;
+      --blue-electric: #3b82f6;
+      --steel: #90afd4;
+      --white: #f8faff;
+      --accent: #f0a500;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+    h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(6,15,30,0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: all 0.4s ease;
+    }
+    nav.scrolled { background: rgba(6,15,30,0.92); box-shadow: 0 4px 40px rgba(0,0,0,0.5); }
+    .nav-inner { max-width: 1400px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.08em; color: white; text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.3s; }
+    .nav-links a:hover { color: white; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: white; }
+    .nav-links a.active::after { width: 100%; background: var(--blue-electric); }
+    .nav-cta { background: linear-gradient(135deg, var(--blue-bright), var(--blue-electric)); color: white !important; padding: 0.55rem 1.4rem; border-radius: 6px; font-weight: 700 !important; letter-spacing: 0.06em !important; box-shadow: 0 4px 15px rgba(37,99,235,0.4); transition: all 0.2s !important; }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,99,235,0.6) !important; }
+    .nav-cta::after { display: none !important; }
+
+    /* HERO */
+    .hero {
+      position: relative; height: 75vh; min-height: 580px;
+      display: flex; align-items: center; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1800&q=80');
+      background-size: cover; background-position: center 30%;
+      filter: brightness(0.28) saturate(0.75);
+      animation: heroZoom 14s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom { from { transform: scale(1.04); } to { transform: scale(1.1); } }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(6,15,30,0.92) 0%, rgba(13,31,60,0.7) 50%, rgba(26,79,160,0.2) 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content { position: relative; z-index: 10; max-width: 1400px; margin: 0 auto; padding: 0 2rem; padding-top: 72px; width: 100%; }
+    .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--steel); margin-bottom: 1.5rem; animation: fadeSlideUp 0.7s ease both; }
+    .breadcrumb a { color: var(--steel); text-decoration: none; transition: color 0.2s; }
+    .breadcrumb a:hover { color: white; }
+    .breadcrumb span { color: var(--blue-electric); }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.15); border-radius: 100px; padding: 0.45rem 1.1rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--steel); margin-bottom: 1.2rem; animation: fadeSlideUp 0.8s 0.05s ease both; }
+    .hero-badge .dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(1.4); } }
+    .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.5rem, 8vw, 7rem); line-height: 0.92; letter-spacing: 0.02em; color: white; animation: fadeSlideUp 0.9s 0.1s ease both; }
+    .hero h1 .blue-line { display: block; background: linear-gradient(90deg, var(--blue-electric), var(--steel)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,0.6); max-width: 520px; line-height: 1.7; margin-top: 1.2rem; animation: fadeSlideUp 0.9s 0.2s ease both; }
+    .hero-actions { display: flex; gap: 1rem; margin-top: 2.2rem; flex-wrap: wrap; animation: fadeSlideUp 0.9s 0.3s ease both; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.6rem; background: linear-gradient(135deg, var(--blue-bright), #1d4ed8); color: white; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.85rem 1.8rem; border-radius: 8px; text-decoration: none; box-shadow: 0 8px 30px rgba(37,99,235,0.5); transition: all 0.3s ease; position: relative; overflow: hidden; }
+    .btn-primary::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s; }
+    .btn-primary:hover::before { left: 100%; }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(37,99,235,0.6); }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 0.6rem; background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); color: white; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.85rem 1.8rem; border-radius: 8px; text-decoration: none; transition: all 0.3s ease; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.4); transform: translateY(-3px); }
+
+    /* HERO BOTTOM STAT BAR */
+    .hero-stats { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(6,15,30,0.75); backdrop-filter: blur(20px); border-top: 1px solid rgba(255,255,255,0.07); z-index: 10; }
+    .hero-stats-inner { max-width: 1400px; margin: 0 auto; padding: 0 2rem; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat-item { padding: 1.3rem 1rem; border-right: 1px solid rgba(255,255,255,0.07); text-align: center; }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: white; line-height: 1; }
+    .stat-num span { color: var(--accent); }
+    .stat-lbl { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--steel); margin-top: 0.15rem; }
+
+    /* TICKER */
+    .cred-strip { background: linear-gradient(90deg, var(--navy-mid), var(--navy-light), var(--navy-mid)); border-bottom: 1px solid rgba(255,255,255,0.05); padding: 1rem 2rem; overflow: hidden; }
+    .cred-ticker { display: flex; gap: 3rem; animation: ticker 30s linear infinite; width: max-content; }
+    .cred-ticker:hover { animation-play-state: paused; }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .cred-item { display: flex; align-items: center; gap: 0.6rem; white-space: nowrap; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel); }
+    .cred-item i { color: var(--accent); }
+    .cred-dot { width: 4px; height: 4px; background: rgba(255,255,255,0.2); border-radius: 50%; }
+
+    /* SECTION COMMONS */
+    .section-label { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-electric); margin-bottom: 1rem; }
+    .section-label::before { content: ''; width: 24px; height: 2px; background: var(--blue-electric); }
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 0.95; letter-spacing: 0.02em; color: white; }
+    .section-title .blue { color: var(--blue-electric); }
+
+    /* STORY SECTION */
+    .story-section { background: #060f1e; padding: 8rem 2rem; }
+    .story-inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .story-image-wrap { position: relative; }
+    .story-img { width: 100%; height: 540px; object-fit: cover; border-radius: 20px; filter: brightness(0.7) saturate(0.85); transition: all 0.6s ease; }
+    .story-image-wrap:hover .story-img { filter: brightness(0.9) saturate(1); transform: scale(1.02); }
+    .story-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,15,30,0.85) 0%, transparent 55%); border-radius: 20px; pointer-events: none; }
+    .story-quote-card {
+      position: absolute; bottom: 1.8rem; left: 1.8rem; right: 1.8rem;
+      background: rgba(6,15,30,0.72); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.4rem 1.6rem;
+    }
+    .story-quote-card .q-icon { font-family: 'Bebas Neue'; font-size: 4rem; line-height: 0.7; color: var(--blue-electric); opacity: 0.5; display: block; margin-bottom: 0.6rem; }
+    .story-quote-card p { font-size: 0.9rem; color: rgba(255,255,255,0.8); line-height: 1.65; font-style: italic; }
+    .story-quote-card .attr { margin-top: 0.8rem; display: flex; align-items: center; gap: 0.6rem; }
+    .story-quote-card .attr-line { width: 24px; height: 2px; background: var(--blue-electric); }
+    .story-quote-card .attr-text { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel); }
+    .corner-badge { position: absolute; top: 1.5rem; right: 1.5rem; background: var(--accent); color: var(--navy); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.45rem 0.9rem; border-radius: 6px; }
+    .story-text p { color: rgba(255,255,255,0.62); line-height: 1.88; font-size: 1.05rem; margin-bottom: 1.3rem; }
+    .story-text strong { color: white; font-weight: 700; }
+    .story-checks { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 2rem; }
+    .check-row { display: flex; align-items: center; gap: 0.9rem; font-size: 0.92rem; color: rgba(255,255,255,0.75); }
+    .check-row i { color: #22c55e; width: 18px; flex-shrink: 0; }
+
+    /* MISSION / VISION DIPTYCH */
+    .mission-section { background: linear-gradient(180deg, #060f1e 0%, #091525 100%); padding: 0 2rem 8rem; }
+    .mission-inner { max-width: 1400px; margin: 0 auto; }
+    .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.4); }
+    .mission-card {
+      position: relative; padding: 3.5rem; overflow: hidden;
+      background: rgba(13,31,60,0.6); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.4s ease;
+    }
+    .mission-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(37,99,235,0.08) 0%, transparent 60%);
+      pointer-events: none; opacity: 0; transition: opacity 0.4s;
+    }
+    .mission-card:hover::before { opacity: 1; }
+    .mission-card:hover { transform: scale(1.01); border-color: rgba(37,99,235,0.2); }
+    .mission-number { font-family: 'Bebas Neue', sans-serif; font-size: 6rem; line-height: 1; color: rgba(255,255,255,0.04); position: absolute; top: 1rem; right: 2rem; letter-spacing: -0.05em; }
+    .mission-icon { width: 60px; height: 60px; background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.3); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--blue-electric); margin-bottom: 1.5rem; transition: all 0.3s ease; }
+    .mission-card:hover .mission-icon { background: rgba(37,99,235,0.3); transform: scale(1.08); }
+    .mission-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; letter-spacing: 0.05em; color: white; margin-bottom: 1rem; }
+    .mission-card p { color: rgba(255,255,255,0.6); line-height: 1.78; font-size: 1rem; }
+    .mission-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+    .mission-tag { background: rgba(37,99,235,0.12); border: 1px solid rgba(37,99,235,0.2); border-radius: 100px; padding: 0.3rem 0.85rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-electric); }
+
+    /* VALUES SECTION */
+    .values-section { background: #060f1e; padding: 8rem 2rem; position: relative; overflow: hidden; }
+    .values-section::before { content: ''; position: absolute; top: -200px; left: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(37,99,235,0.07) 0%, transparent 70%); pointer-events: none; }
+    .values-inner { max-width: 1400px; margin: 0 auto; }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+    .value-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px; padding: 2.5rem; position: relative; overflow: hidden;
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      cursor: default;
+    }
+    .value-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blue-electric), transparent); opacity: 0; transition: opacity 0.3s; }
+    .value-card:hover { background: rgba(37,99,235,0.08); border-color: rgba(37,99,235,0.25); transform: translateY(-8px); box-shadow: 0 30px 60px rgba(0,0,0,0.3); }
+    .value-card:hover::after { opacity: 1; }
+    .value-card-num { font-family: 'Bebas Neue', sans-serif; font-size: 5rem; color: rgba(255,255,255,0.04); position: absolute; top: 0.5rem; right: 1.2rem; line-height: 1; }
+    .value-icon-wrap { width: 56px; height: 56px; background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.3); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--blue-electric); margin-bottom: 1.3rem; transition: all 0.3s; }
+    .value-card:hover .value-icon-wrap { background: rgba(37,99,235,0.3); transform: scale(1.1) rotate(-5deg); }
+    .value-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.35rem; font-weight: 700; color: white; margin-bottom: 0.6rem; }
+    .value-card p { font-size: 0.9rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+    /* FOUNDER SECTION */
+    .founder-section { background: linear-gradient(135deg, #091525, #060f1e); padding: 8rem 2rem; position: relative; overflow: hidden; }
+    .founder-section::after { content: ''; position: absolute; bottom: -100px; right: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(37,99,235,0.06) 0%, transparent 70%); pointer-events: none; }
+    .founder-inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 5rem; align-items: center; }
+    .founder-avatar-wrap { position: relative; flex-shrink: 0; }
+    .founder-avatar {
+      width: 280px; height: 280px;
+      background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+      border-radius: 24px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem; color: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative; overflow: hidden;
+    }
+    .founder-avatar::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(37,99,235,0.2) 0%, transparent 60%);
+    }
+    .founder-avatar-badge {
+      position: absolute; bottom: -1rem; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: var(--navy);
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.45rem 1.2rem; border-radius: 100px; white-space: nowrap;
+    }
+    .founder-text h2 { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; letter-spacing: 0.04em; color: white; line-height: 1; }
+    .founder-text .role { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-electric); margin-bottom: 0.5rem; display: block; }
+    .founder-text p { color: rgba(255,255,255,0.6); line-height: 1.85; font-size: 1.05rem; margin-top: 1.5rem; margin-bottom: 1rem; max-width: 620px; }
+    .founder-facts { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+    .founder-fact { display: flex; align-items: center; gap: 0.7rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 0.7rem 1.1rem; font-size: 0.85rem; color: rgba(255,255,255,0.7); transition: all 0.25s ease; }
+    .founder-fact:hover { background: rgba(37,99,235,0.1); border-color: rgba(37,99,235,0.3); color: white; }
+    .founder-fact i { color: var(--blue-electric); }
+
+    /* IMPACT STATS */
+    .impact-section { background: #060f1e; padding: 7rem 2rem; }
+    .impact-inner { max-width: 1400px; margin: 0 auto; }
+    .impact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5px; margin-top: 4rem; border-radius: 20px; overflow: hidden; }
+    .impact-card {
+      background: rgba(13,31,60,0.5); border: 1px solid rgba(255,255,255,0.06);
+      padding: 2.8rem 2rem; text-align: center; position: relative; overflow: hidden;
+      transition: all 0.35s ease;
+    }
+    .impact-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--blue-electric), transparent); opacity: 0; transition: opacity 0.3s; }
+    .impact-card:hover { background: rgba(37,99,235,0.1); border-color: rgba(37,99,235,0.2); transform: translateY(-4px); }
+    .impact-card:hover::before { opacity: 1; }
+    .impact-icon { width: 52px; height: 52px; background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.25); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--blue-electric); margin: 0 auto 1.2rem; transition: all 0.3s; }
+    .impact-card:hover .impact-icon { background: rgba(37,99,235,0.3); transform: scale(1.1); }
+    .impact-num { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; color: white; line-height: 1; }
+    .impact-num span { color: var(--blue-electric); }
+    .impact-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel); margin-top: 0.4rem; }
+    .impact-sub { font-size: 0.75rem; color: rgba(255,255,255,0.35); margin-top: 0.4rem; }
+
+    /* CREDENTIALS */
+    .creds-section { background: linear-gradient(135deg, #091525, #060f1e); padding: 7rem 2rem; position: relative; overflow: hidden; }
+    .creds-inner { max-width: 1400px; margin: 0 auto; }
+    .creds-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: 3.5rem; }
+    .cred-card {
+      background: rgba(255,255,255,0.03); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.07); border-radius: 16px;
+      padding: 2rem 1.2rem; text-align: center;
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .cred-card:hover { background: rgba(37,99,235,0.1); border-color: rgba(37,99,235,0.35); transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,0.3); }
+    .cred-card-icon { width: 54px; height: 54px; background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.25); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(--blue-electric); margin: 0 auto 1rem; transition: all 0.3s; }
+    .cred-card:hover .cred-card-icon { background: rgba(37,99,235,0.3); transform: scale(1.1) rotate(-5deg); }
+    .cred-card h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 700; color: white; }
+    .cred-card p { font-size: 0.75rem; color: rgba(255,255,255,0.45); margin-top: 0.35rem; }
+    .bbee-hero { grid-column: span 2; background: linear-gradient(135deg, rgba(37,99,235,0.15), rgba(13,31,60,0.8)); border-color: rgba(37,99,235,0.25); display: flex; align-items: center; gap: 2rem; padding: 2rem 2.5rem; text-align: left; }
+    .bbee-hero:hover { background: linear-gradient(135deg, rgba(37,99,235,0.25), rgba(13,31,60,0.9)); }
+    .bbee-num { font-family: 'Bebas Neue', sans-serif; font-size: 5rem; line-height: 1; color: white; flex-shrink: 0; }
+    .bbee-num span { color: var(--blue-electric); }
+    .bbee-label h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 700; color: white; }
+    .bbee-label p { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 0.3rem; }
+    .good-standing { margin-top: 2rem; display: flex; align-items: center; justify-content: center; gap: 1rem; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25); border-radius: 12px; padding: 1.2rem 2rem; }
+    .good-standing i { color: #22c55e; font-size: 1.3rem; }
+    .good-standing span { font-weight: 700; color: white; font-size: 0.9rem; }
+    .good-standing small { font-size: 0.75rem; color: rgba(255,255,255,0.5); display: block; }
+
+    /* CONTACT FOOTER */
+    .contact-section { position: relative; padding: 8rem 2rem; overflow: hidden; }
+    .contact-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1800&q=80'); background-size: cover; background-position: center; filter: brightness(0.18) saturate(0.5); }
+    .contact-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(6,15,30,0.97) 0%, rgba(13,31,60,0.88) 50%, rgba(6,15,30,0.96) 100%); }
+    .contact-inner { position: relative; z-index: 10; max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+    .contact-info-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-row { display: flex; align-items: flex-start; gap: 1.2rem; padding: 1.2rem; background: rgba(255,255,255,0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; transition: all 0.3s ease; }
+    .contact-row:hover { background: rgba(37,99,235,0.1); border-color: rgba(37,99,235,0.3); transform: translateX(6px); }
+    .contact-icon { width: 44px; height: 44px; background: rgba(37,99,235,0.2); border: 1px solid rgba(37,99,235,0.35); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; color: var(--blue-electric); flex-shrink: 0; }
+    .contact-detail h4 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--steel); }
+    .contact-detail p { font-size: 0.9rem; color: white; margin-top: 0.2rem; font-weight: 500; }
+    .contact-detail .sub { font-size: 0.78rem; color: rgba(255,255,255,0.45); font-weight: 400; }
+    .partner-card { background: rgba(255,255,255,0.04); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 2.5rem; }
+    .partner-card p { color: rgba(255,255,255,0.6); line-height: 1.75; font-size: 1rem; margin-top: 1rem; margin-bottom: 2rem; }
+    .partner-actions { display: flex; flex-direction: column; gap: 1rem; }
+
+    /* FOOTER */
+    footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.05); padding: 2rem 2rem; }
+    .footer-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.08em; color: white; }
+    .footer-logo span { color: var(--accent); }
+    .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+    .footer-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.25); padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.7rem; font-weight: 700; color: var(--blue-electric); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    /* ANIMATIONS */
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 10px; }
+
+    @media (max-width: 1024px) {
+      .story-inner, .founder-inner, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .mission-grid, .creds-grid { grid-template-columns: 1fr; }
+      .bbee-hero { grid-column: span 1; }
+      .impact-grid { grid-template-columns: 1fr 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+      .founder-avatar { width: 200px; height: 200px; font-size: 4rem; }
+      .founder-inner { grid-template-columns: auto 1fr; gap: 3rem; }
+    }
+    @media (max-width: 640px) {
+      .hero-stats-inner { grid-template-columns: 1fr 1fr; }
+      .impact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .founder-inner { grid-template-columns: 1fr; }
+      .founder-avatar { margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">REF<span>BEE</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html" class="nav-cta">Get a Quote</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fas fa-chevron-right" style="font-size:0.6rem; color:rgba(255,255,255,0.3)"></i>
+        <span>About Us</span>
+      </div>
+      <div class="hero-badge">
+        <span class="dot"></span>
+        100% Black Female Owned · PDI Driven
+      </div>
+      <h1>
+        Our<br>
+        <span class="blue-line">Story &amp;</span><br>
+        Purpose
+      </h1>
+      <p class="hero-sub">Founded with vision, built on integrity. Driving transformation in construction, mining &amp; infrastructure across the Northern Cape and beyond.</p>
+      <div class="hero-actions">
+        <a href="#story" class="btn-primary"><i class="fas fa-arrow-down"></i> Our Story</a>
+        <a href="#values" class="btn-ghost"><i class="fas fa-heart"></i> Our Values</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stats-inner">
+        <div class="stat-item"><div class="stat-num">14<span>+</span></div><div class="stat-lbl">Major Clients</div></div>
+        <div class="stat-item"><div class="stat-num">B<span>-BBEE 2</span></div><div class="stat-lbl">Contributor Level</div></div>
+        <div class="stat-item"><div class="stat-num">6<span>CE</span></div><div class="stat-lbl">CIDB Graded</div></div>
+        <div class="stat-item"><div class="stat-num">100<span>%</span></div><div class="stat-lbl">Black Female Owned</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="cred-strip">
+    <div class="cred-ticker">
+      <div class="cred-item"><i class="fas fa-certificate"></i> B-BBEE Level 2 Contributor</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-hard-hat"></i> CIDB: 3GB PE | 5SQ PE | 6CE PE | 1EP PE</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-check-circle"></i> NHBRC Registered</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-database"></i> CSD Registered</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-file-contract"></i> Letter of Good Standing</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-map-marker-alt"></i> Kuruman, Northern Cape 8460</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-certificate"></i> B-BBEE Level 2 Contributor</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-hard-hat"></i> CIDB: 3GB PE | 5SQ PE | 6CE PE | 1EP PE</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-check-circle"></i> NHBRC Registered</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-database"></i> CSD Registered</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-file-contract"></i> Letter of Good Standing</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-map-marker-alt"></i> Kuruman, Northern Cape 8460</div><div class="cred-dot"></div>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <div class="story-section" id="story">
+    <div class="story-inner">
+      <div class="story-image-wrap reveal">
+        <img class="story-img" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=900&q=80" alt="Construction team at work">
+        <div class="story-img-overlay"></div>
+        <div class="corner-badge">Est. 2018</div>
+        <div class="story-quote-card">
+          <span class="q-icon">"</span>
+          <p>To be a trusted service provider and continuously drive growth and development in construction, mining, plant hire, supply and delivery in the country.</p>
+          <div class="attr">
+            <div class="attr-line"></div>
+            <span class="attr-text">Our Vision</span>
+          </div>
+        </div>
+      </div>
+      <div class="story-text reveal" style="transition-delay:0.12s">
+        <div class="section-label">Our Origin Story</div>
+        <h2 class="section-title">Founded with <span class="blue">Purpose</span>,<br>Built on Excellence</h2>
+        <p style="margin-top:1.5rem"><strong>Refbee Consulting</strong> is a proudly black-owned company founded and led by a young female South African entrepreneur, <strong>Miss Refilwe Belang</strong>. Established with a clear vision of providing infrastructure-related services, the company aligns closely with the Government's broad vision for the <strong>Development of Previously Disadvantaged Individuals (PDI)</strong> and marginalized communities.</p>
+        <p>With a strong footprint in the Northern Cape and beyond, Refbee Consulting delivers comprehensive solutions spanning construction, mining support, plant hire, and reliable supply &amp; delivery. Our work is rooted in integrity, innovation, and a relentless commitment to uplift communities through quality infrastructure.</p>
+        <p>Every project we undertake is a step toward economic transformation — creating employment, developing skills, and building lasting infrastructure that communities rely on for generations.</p>
+        <div class="story-checks">
+          <div class="check-row"><i class="fas fa-check-circle"></i> CIDB Registered: 3GB PE | 5SQ PE | 6CE PE | 1EP PE</div>
+          <div class="check-row"><i class="fas fa-check-circle"></i> B-BBEE Level 2 Contributor — 100% Black Female Owned</div>
+          <div class="check-row"><i class="fas fa-check-circle"></i> NHBRC Registered &amp; CSD Compliant</div>
+          <div class="check-row"><i class="fas fa-check-circle"></i> Tax Compliant — Letter of Good Standing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISSION & VISION DIPTYCH -->
+  <div class="mission-section">
+    <div class="mission-inner">
+      <div class="mission-grid reveal">
+        <div class="mission-card">
+          <div class="mission-number">01</div>
+          <div class="mission-icon"><i class="fas fa-eye"></i></div>
+          <h3>Our Vision</h3>
+          <p>To be a trusted service provider and continuously drive growth and development in construction, mining, plant hire, supply and delivery in the country. We envision a South Africa where infrastructure excellence uplifts every community.</p>
+          <div class="mission-tags">
+            <span class="mission-tag">Growth</span>
+            <span class="mission-tag">Transformation</span>
+            <span class="mission-tag">Excellence</span>
+          </div>
+        </div>
+        <div class="mission-card">
+          <div class="mission-number">02</div>
+          <div class="mission-icon"><i class="fas fa-bullseye"></i></div>
+          <h3>Our Mission</h3>
+          <p>To provide and deliver quality products and services within agreed time frames through innovation and dedicated personnel. Our pledge is to establish lasting relationships by exceeding expectations and gaining trust through exceptional performance.</p>
+          <div class="mission-tags">
+            <span class="mission-tag">On-Time Delivery</span>
+            <span class="mission-tag">Quality</span>
+            <span class="mission-tag">Innovation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORE VALUES -->
+  <div class="values-section" id="values">
+    <div class="values-inner">
+      <div class="reveal">
+        <div class="section-label">What Drives Us</div>
+        <h2 class="section-title">Principles &amp; <span class="blue">Values</span></h2>
+        <p style="color:rgba(255,255,255,0.5); margin-top:1rem; max-width:520px; font-size:1.05rem; line-height:1.7;">The pillars that define our culture, operations, and lasting impact on every community we serve.</p>
+      </div>
+      <div class="values-grid reveal" style="transition-delay:0.1s">
+        <div class="value-card">
+          <div class="value-card-num">01</div>
+          <div class="value-icon-wrap"><i class="fas fa-users"></i></div>
+          <h3>Competent, Motivated Workforce</h3>
+          <p>Skilled artisans, engineers, and project leaders who bring expertise, safety consciousness, and dedication to every site. We invest in our people because they are our greatest asset.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card-num">02</div>
+          <div class="value-icon-wrap"><i class="fas fa-globe-africa"></i></div>
+          <h3>Integrated, Culturally-Diverse Workforce</h3>
+          <p>We celebrate the full spectrum of South African diversity. Our teams reflect the communities we serve — integrated, inclusive, and unified by a shared commitment to excellence.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card-num">03</div>
+          <div class="value-icon-wrap"><i class="fas fa-chart-line"></i></div>
+          <h3>Profitable, Efficient Operations</h3>
+          <p>Sustainable growth through smart resource management, lean operations, and innovative solutions. We deliver value without compromise — on time and within budget.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card-num">04</div>
+          <div class="value-icon-wrap"><i class="fas fa-handshake"></i></div>
+          <h3>Lasting Partnerships</h3>
+          <p>We build relationships, not just structures. Trust earned through consistent performance, transparent communication, and genuine care for client outcomes forms the foundation of every engagement.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card-num">05</div>
+          <div class="value-icon-wrap"><i class="fas fa-shield-alt"></i></div>
+          <h3>Integrity &amp; Accountability</h3>
+          <p>Every commitment made is a commitment kept. We hold ourselves to the highest ethical standards, ensuring our clients, partners, and communities can always count on us.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card-num">06</div>
+          <div class="value-icon-wrap"><i class="fas fa-seedling"></i></div>
+          <h3>Community Empowerment</h3>
+          <p>Infrastructure is our tool; empowerment is our purpose. We create employment, develop skills, and invest in PDI communities — because real development starts at home.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOUNDER -->
+  <div class="founder-section" id="founder">
+    <div class="founder-inner">
+      <div class="founder-avatar-wrap reveal">
+        <div class="founder-avatar">
+          <i class="fas fa-user"></i>
+        </div>
+        <div class="founder-avatar-badge">Founding Director</div>
+      </div>
+      <div class="founder-text reveal" style="transition-delay:0.12s">
+        <div class="section-label">Leadership Spotlight</div>
+        <span class="role">Founding Director &amp; Principal</span>
+        <h2>Miss Refilwe<br>Belang</h2>
+        <p>A visionary young female entrepreneur, Miss Belang established Refbee Consulting to bridge infrastructure gaps while empowering previously disadvantaged individuals and communities across the Northern Cape.</p>
+        <p>Her leadership combines deep technical insight, an unwavering community-first ethos, and a bold commitment to transformation. Under her direction, Refbee has grown from a local vision into a trusted name across mining houses, government departments, and development trusts throughout South Africa.</p>
+        <div class="founder-facts">
+          <div class="founder-fact"><i class="fas fa-map-marker-alt"></i> Based in Kuruman, Northern Cape</div>
+          <div class="founder-fact"><i class="fas fa-trophy"></i> PDI &amp; Black Female Empowerment Champion</div>
+          <div class="founder-fact"><i class="fas fa-building"></i> 100% Owner — No Silent Partners</div>
+          <div class="founder-fact"><i class="fas fa-graduation-cap"></i> Infrastructure &amp; Development Focus</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPACT STATS -->
+  <div class="impact-section">
+    <div class="impact-inner">
+      <div class="reveal">
+        <div class="section-label">Our Footprint</div>
+        <h2 class="section-title">Impact in <span class="blue">Numbers</span></h2>
+        <p style="color:rgba(255,255,255,0.5); margin-top:1rem; max-width:520px; font-size:1.05rem; line-height:1.7;">Delivering excellence across major mining, government and development sectors — the numbers tell the story.</p>
+      </div>
+      <div class="impact-grid reveal" style="transition-delay:0.1s">
+        <div class="impact-card">
+          <div class="impact-icon"><i class="fas fa-hard-hat"></i></div>
+          <div class="impact-num">15<span>+</span></div>
+          <div class="impact-label">Major Clients</div>
+          <div class="impact-sub">South32, Assmang, Govt Depts</div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon"><i class="fas fa-tools"></i></div>
+          <div class="impact-num">25<span>+</span></div>
+          <div class="impact-label">Completed Projects</div>
+          <div class="impact-sub">2023–2024 portfolio</div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon"><i class="fas fa-road"></i></div>
+          <div class="impact-num">25<span>km</span></div>
+          <div class="impact-label">Roads Managed</div>
+          <div class="impact-sub">Kathu–Deben corridor</div>
+        </div>
+        <div class="impact-card">
+          <div class="impact-icon"><i class="fas fa-border-all"></i></div>
+          <div class="impact-num">4<span>.4km</span></div>
+          <div class="impact-label">Fencing Installed</div>
+          <div class="impact-sub">Razor mesh security</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREDENTIALS -->
+  <div class="creds-section" id="credentials">
+    <div class="creds-inner">
+      <div class="reveal">
+        <div class="section-label">Accreditations</div>
+        <h2 class="section-title">Certified &amp; <span class="blue">Compliant</span></h2>
+        <p style="color:rgba(255,255,255,0.5); margin-top:1rem; max-width:520px; font-size:1.05rem; line-height:1.7;">Our credentials reflect our commitment to quality, compliance, and transformation. Every certification earned — none bought.</p>
+      </div>
+      <div class="creds-grid reveal" style="transition-delay:0.1s">
+        <div class="cred-card bbee-hero">
+          <div>
+            <div class="bbee-num">B-<span>BBEE</span></div>
+            <div class="bbee-num" style="font-size:3rem; color:var(--blue-electric);">Level 2</div>
+          </div>
+          <div class="bbee-label">
+            <h4>B-BBEE Contributor</h4>
+            <p>Broad-Based Black Economic Empowerment — Level 2 status reflecting our 100% Black Female ownership and commitment to transformation</p>
+          </div>
+        </div>
+        <div class="cred-card">
+          <div class="cred-card-icon"><i class="fas fa-certificate"></i></div>
+          <h4>CIDB 3GB PE</h4>
+          <p>General Building Grade 3</p>
+        </div>
+        <div class="cred-card">
+          <div class="cred-card-icon"><i class="fas fa-certificate"></i></div>
+          <h4>CIDB 5SQ PE</h4>
+          <p>Specialist Works Grade 5</p>
+        </div>
+        <div class="cred-card">
+          <div class="cred-card-icon"><i class="fas fa-hard-hat"></i></div>
+          <h4>CIDB 6CE PE</h4>
+          <p>Civil Engineering Grade 6</p>
+        </div>
+        <div class="cred-card">
+          <div class="cred-card-icon"><i class="fas fa-bolt"></i></div>
+          <h4>CIDB 1EP PE</h4>
+          <p>Electrical Engineering Grade 1</p>
+        </div>
+        <div class="cred-card">
+          <div class="cred-card-icon"><i class="fas fa-home"></i></div>
+          <h4>NHBRC</h4>
+          <p>Home Builders Registration Council</p>
+        </div>
+        <div class="cred-card">
+          <div class="cred-card-icon"><i class="fas fa-database"></i></div>
+          <h4>CSD Registered</h4>
+          <p>Central Supplier Database</p>
+        </div>
+        <div class="cred-card">
+          <div class="cred-card-icon"><i class="fas fa-file-invoice"></i></div>
+          <h4>Tax Compliant</h4>
+          <p>SARS Tax Clearance Certificate</p>
+        </div>
+      </div>
+      <div class="good-standing reveal" style="transition-delay:0.2s">
+        <i class="fas fa-check-circle"></i>
+        <div>
+          <span>Letter of Good Standing</span>
+          <small>Fully compliant with all statutory obligations — verified and current</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-section" id="contact">
+    <div class="contact-bg"></div>
+    <div class="contact-overlay"></div>
+    <div class="contact-inner">
+      <div class="reveal">
+        <div class="section-label">Partner With Us</div>
+        <h2 class="section-title">Let's Build <span class="blue">South Africa</span><br>Together</h2>
+        <p style="color:rgba(255,255,255,0.55); margin-top:1rem; font-size:1.05rem; line-height:1.7; max-width:420px;">We invite government entities, private sector leaders, and development trusts to collaborate with a company driven by integrity, transformation, and technical excellence.</p>
+        <div class="contact-info-list">
+          <div class="contact-row">
+            <div class="contact-icon"><i class="fas fa-user-circle"></i></div>
+            <div class="contact-detail"><h4>Founding Director</h4><p>Miss Refilwe Belang</p></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="contact-detail"><h4>Physical Address</h4><p>C15, Bendel, Kuruman 8460</p><span class="sub">P.O. Box 1432, Kuruman 8460</span></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="contact-detail"><h4>Contact Numbers</h4><p>053 832 5126 &nbsp;·&nbsp; 076 425 4414 &nbsp;·&nbsp; 071 302 7257</p><span class="sub">Fax: 086 416 9089</span></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-detail"><h4>Email Address</h4><p>refilwe@refbeeconsulting.co.za</p><span class="sub">info@refbeeconsulting.co.za</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="partner-card reveal" style="transition-delay:0.12s">
+        <div class="section-label">Get in Touch</div>
+        <h3 style="font-family:'Bebas Neue'; font-size:2.5rem; letter-spacing:0.05em; margin-top:0.5rem; color:white;">Start a Conversation</h3>
+        <p>For tenders, sub-contracting, collaborations or service inquiries — Refbee Consulting's team is ready to respond with professionalism and speed.</p>
+        <div class="partner-actions">
+          <a href="mailto:info@refbeeconsulting.co.za" class="btn-primary" style="justify-content:center;">
+            <i class="fas fa-paper-plane"></i> Send us an Email
+          </a>
+          <a href="tel:0538325126" class="btn-ghost" style="justify-content:center;">
+            <i class="fas fa-phone-alt"></i> Call Direct: 053 832 5126
+          </a>
+          <a href="index.html#contact" class="btn-ghost" style="justify-content:center;">
+            <i class="fas fa-file-alt"></i> Submit a Project Inquiry
+          </a>
+        </div>
+        <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,0.08); font-size:0.75rem; color:rgba(255,255,255,0.3); text-align:center;">
+          <i class="fas fa-award" style="color:var(--blue-electric); margin-right:0.4rem"></i>
+          B-BBEE Level 2 · 100% Black Female Owned · CIDB Registered · Northern Cape
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">REF<span>BEE</span> CONSULTING</div>
+      <div class="footer-copy">© 2025 Refbee Consulting — Kuruman, Northern Cape. All rights reserved.</div>
+      <div class="footer-badge"><i class="fas fa-award"></i> B-BBEE Level 2</div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    // Stagger value cards
+    document.querySelectorAll('.value-card').forEach((c, i) => {
+      c.style.transitionDelay = `${i * 0.08}s`;
+    });
+    document.querySelectorAll('.cred-card').forEach((c, i) => {
+      c.style.transitionDelay = `${i * 0.07}s`;
+    });
+  </script>
+</body>
+</html>

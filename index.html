@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refbee Consulting | Construction, Mining & Plant Hire</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #060f1e;
+      --navy-mid: #0d1f3c;
+      --navy-light: #122d52;
+      --blue: #1a4fa0;
+      --blue-bright: #2563eb;
+      --blue-electric: #3b82f6;
+      --steel: #90afd4;
+      --white: #f8faff;
+      --accent: #f0a500;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(6, 15, 30, 0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(6, 15, 30, 0.92);
+      box-shadow: 0 4px 40px rgba(0,0,0,0.5);
+    }
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.08em;
+      color: white;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: white; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--blue-bright), var(--blue-electric));
+      color: white !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 6px;
+      font-weight: 700 !important;
+      letter-spacing: 0.06em !important;
+      box-shadow: 0 4px 15px rgba(37,99,235,0.4);
+      transition: all 0.2s !important;
+    }
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(37,99,235,0.6) !important;
+    }
+    .nav-cta::after { display: none !important; }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1800&q=80');
+      background-size: cover;
+      background-position: center 40%;
+      transform: scale(1.05);
+      animation: heroZoom 12s ease-in-out infinite alternate;
+      filter: brightness(0.35) saturate(0.8);
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.05); }
+      to { transform: scale(1.12); }
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg,
+        rgba(6,15,30,0.9) 0%,
+        rgba(13,31,60,0.75) 40%,
+        rgba(26,79,160,0.3) 100%
+      );
+    }
+    .hero-grid-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative; z-index: 10;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      padding-top: 72px;
+      width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 100px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin-bottom: 1.5rem;
+      animation: fadeSlideUp 0.8s ease both;
+    }
+    .hero-badge .dot {
+      width: 7px; height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 10vw, 8.5rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      color: white;
+      animation: fadeSlideUp 0.9s 0.1s ease both;
+    }
+    .hero h1 .accent-line {
+      display: block;
+      background: linear-gradient(90deg, var(--blue-electric), var(--steel));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-top: 1.5rem;
+      animation: fadeSlideUp 0.9s 0.2s ease both;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      animation: fadeSlideUp 0.9s 0.3s ease both;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: linear-gradient(135deg, var(--blue-bright), #1d4ed8);
+      color: white;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(37,99,235,0.5);
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    .btn-primary:hover::before { left: 100%; }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(37,99,235,0.6);
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.4);
+      transform: translateY(-3px);
+    }
+
+    /* STATS BAR */
+    .stats-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(6,15,30,0.7);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      z-index: 10;
+    }
+    .stats-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      divide: rgb(255 255 255 / 0.07);
+    }
+    .stat-item {
+      padding: 1.4rem 1rem;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      text-align: center;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: white;
+      line-height: 1;
+    }
+    .stat-number span { color: var(--accent); }
+    .stat-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin-top: 0.2rem;
+    }
+
+    /* CREDENTIALS STRIP */
+    .cred-strip {
+      background: linear-gradient(90deg, var(--navy-mid), var(--navy-light), var(--navy-mid));
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      padding: 1rem 2rem;
+      overflow: hidden;
+    }
+    .cred-ticker {
+      display: flex;
+      gap: 3rem;
+      animation: ticker 30s linear infinite;
+      width: max-content;
+    }
+    .cred-ticker:hover { animation-play-state: paused; }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .cred-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      white-space: nowrap;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--steel);
+    }
+    .cred-item i { color: var(--accent); }
+    .cred-dot {
+      width: 4px; height: 4px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+    }
+
+    /* SECTION LAYOUTS */
+    section {
+      padding: 7rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue-electric);
+      margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: '';
+      width: 24px; height: 2px;
+      background: var(--blue-electric);
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      color: white;
+    }
+    .section-title .blue { color: var(--blue-electric); }
+
+    /* ABOUT */
+    .about-wrap { background: #060f1e; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-image-block {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .about-img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 16px;
+      filter: brightness(0.75) saturate(0.85);
+      transition: filter 0.5s ease, transform 0.8s ease;
+    }
+    .about-image-block:hover .about-img {
+      filter: brightness(0.9) saturate(1);
+      transform: scale(1.03);
+    }
+    .about-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(6,15,30,0.8) 0%, transparent 50%);
+      border-radius: 16px;
+    }
+    .about-img-badge {
+      position: absolute;
+      bottom: 1.5rem; left: 1.5rem;
+      background: rgba(6,15,30,0.7);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 1rem 1.4rem;
+    }
+    .about-img-badge .big { font-family: 'Bebas Neue'; font-size: 2.5rem; color: white; line-height: 1; }
+    .about-img-badge .small { font-size: 0.7rem; font-weight: 600; color: var(--steel); letter-spacing: 0.1em; text-transform: uppercase; }
+    .about-corner-badge {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      background: var(--accent);
+      color: var(--navy);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+    }
+    .about-text p {
+      color: rgba(255,255,255,0.6);
+      line-height: 1.85;
+      font-size: 1.05rem;
+      margin-bottom: 1.2rem;
+    }
+    .about-text strong { color: white; font-weight: 700; }
+    .values-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .value-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      padding: 1.2rem;
+      transition: all 0.3s ease;
+    }
+    .value-card:hover {
+      background: rgba(37,99,235,0.1);
+      border-color: rgba(37,99,235,0.3);
+      transform: translateY(-3px);
+    }
+    .value-card i { color: var(--blue-electric); font-size: 1.3rem; margin-bottom: 0.6rem; }
+    .value-card h4 { font-size: 0.85rem; font-weight: 700; color: white; }
+    .value-card p { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 0.3rem; }
+
+    /* SERVICES */
+    .services-wrap {
+      background: linear-gradient(180deg, #060f1e 0%, #091525 100%);
+      padding: 7rem 0;
+    }
+    .services-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      margin-top: 4rem;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    }
+    .service-card {
+      position: relative;
+      height: 380px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .service-card:nth-child(4),
+    .service-card:nth-child(5),
+    .service-card:nth-child(6) {
+      height: 340px;
+    }
+    .service-bg {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.35) saturate(0.7);
+      transition: all 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .service-card:hover .service-bg {
+      filter: brightness(0.55) saturate(1);
+      transform: scale(1.08);
+    }
+    .service-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(6,15,30,0.95) 0%, rgba(13,31,60,0.4) 60%, transparent 100%);
+      transition: background 0.4s ease;
+    }
+    .service-card:hover .service-overlay {
+      background: linear-gradient(to top, rgba(6,15,30,0.98) 0%, rgba(26,79,160,0.5) 60%, rgba(37,99,235,0.1) 100%);
+    }
+    .service-content {
+      position: absolute; inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+      z-index: 2;
+    }
+    .service-icon {
+      width: 52px; height: 52px;
+      background: rgba(37,99,235,0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(37,99,235,0.4);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: var(--blue-electric);
+      margin-bottom: 1rem;
+      transition: all 0.3s ease;
+    }
+    .service-card:hover .service-icon {
+      background: rgba(37,99,235,0.4);
+      border-color: var(--blue-electric);
+      transform: scale(1.1);
+    }
+    .service-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--blue-electric);
+      margin-bottom: 0.3rem;
+    }
+    .service-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.9rem;
+      letter-spacing: 0.05em;
+      color: white;
+      line-height: 1;
+    }
+    .service-desc {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+      margin-top: 0.5rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .service-card:hover .service-desc {
+      max-height: 80px;
+      opacity: 1;
+    }
+    .service-arrow {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      transition: all 0.3s ease;
+    }
+    .service-card:hover .service-arrow {
+      background: var(--blue-electric);
+      border-color: var(--blue-electric);
+      color: white;
+      transform: rotate(45deg);
+    }
+
+    /* PROJECTS / REFERENCES */
+    .projects-wrap {
+      background: #060f1e;
+      padding: 7rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .projects-wrap::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .projects-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .ref-table-wrap {
+      margin-top: 3.5rem;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+    }
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .ref-table thead tr {
+      background: linear-gradient(90deg, var(--navy-mid), var(--navy-light));
+    }
+    .ref-table thead th {
+      padding: 1.1rem 1.4rem;
+      text-align: left;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--steel);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .ref-table tbody tr {
+      background: rgba(13,31,60,0.4);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: all 0.25s ease;
+    }
+    .ref-table tbody tr:hover {
+      background: rgba(37,99,235,0.12);
+      border-bottom-color: rgba(37,99,235,0.2);
+    }
+    .ref-table tbody td {
+      padding: 0.95rem 1.4rem;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.75);
+      vertical-align: top;
+    }
+    .ref-table tbody td:first-child {
+      font-weight: 700;
+      color: white;
+    }
+    .client-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(37,99,235,0.15);
+      border: 1px solid rgba(37,99,235,0.25);
+      border-radius: 6px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--blue-electric);
+      white-space: nowrap;
+    }
+    .ref-phone {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: var(--steel);
+    }
+
+    /* CREDENTIALS CARD SECTION */
+    .creds-section {
+      background: linear-gradient(135deg, #091525, #060f1e);
+      padding: 6rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .creds-section::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(37,99,235,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .creds-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .cidb-card {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 2.5rem;
+      position: relative;
+    }
+    .cidb-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cidb-badge-big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      line-height: 1;
+      color: white;
+    }
+    .cidb-badge-big span { color: var(--blue-electric); }
+    .cidb-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--steel); margin-top: 0.3rem; }
+    .cidb-chips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+      margin-top: 1.8rem;
+    }
+    .cidb-chip {
+      background: rgba(37,99,235,0.12);
+      border: 1px solid rgba(37,99,235,0.25);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 0.05em;
+      transition: all 0.25s ease;
+    }
+    .cidb-chip:hover {
+      background: rgba(37,99,235,0.25);
+      border-color: var(--blue-electric);
+      transform: translateY(-2px);
+    }
+    .cidb-extra {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .cidb-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.75);
+    }
+    .cidb-row i { color: #22c55e; width: 16px; }
+    .org-card {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 24px;
+      padding: 2.5rem;
+    }
+    .org-tree {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+    .org-node {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      padding: 1.2rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+    .org-node:hover {
+      background: rgba(37,99,235,0.1);
+      border-color: rgba(37,99,235,0.3);
+      transform: translateX(6px);
+    }
+    .org-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.3), rgba(37,99,235,0.1));
+      border: 1px solid rgba(37,99,235,0.3);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--blue-electric);
+      flex-shrink: 0;
+    }
+    .org-text h4 { font-size: 0.82rem; font-weight: 700; color: white; letter-spacing: 0.05em; }
+    .org-text p { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 0.2rem; }
+
+    /* CONTACT HERO SECTION */
+    .contact-wrap {
+      position: relative;
+      padding: 8rem 2rem;
+      overflow: hidden;
+    }
+    .contact-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1800&q=80');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.2) saturate(0.6);
+    }
+    .contact-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(6,15,30,0.97) 0%, rgba(13,31,60,0.88) 50%, rgba(6,15,30,0.95) 100%);
+    }
+    .contact-inner {
+      position: relative;
+      z-index: 10;
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .contact-info-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      padding: 1.3rem;
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      transition: all 0.3s ease;
+    }
+    .contact-row:hover {
+      background: rgba(37,99,235,0.1);
+      border-color: rgba(37,99,235,0.3);
+      transform: translateX(6px);
+    }
+    .contact-icon {
+      width: 46px; height: 46px;
+      background: rgba(37,99,235,0.2);
+      border: 1px solid rgba(37,99,235,0.35);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--blue-electric);
+      flex-shrink: 0;
+    }
+    .contact-detail h4 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--steel); }
+    .contact-detail p { font-size: 0.92rem; color: white; margin-top: 0.2rem; font-weight: 500; }
+    .contact-detail .sub { font-size: 0.8rem; color: rgba(255,255,255,0.5); font-weight: 400; }
+    .contact-form-card {
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 2.5rem;
+    }
+    .form-group { margin-bottom: 1.3rem; }
+    .form-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin-bottom: 0.5rem;
+    }
+    .form-input {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.9rem;
+      color: white;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,0.25); }
+    .form-input:focus {
+      border-color: var(--blue-electric);
+      background: rgba(37,99,235,0.07);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+    textarea.form-input { resize: vertical; min-height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--blue-bright), #1d4ed8);
+      border: none;
+      color: white;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 30px rgba(37,99,235,0.4);
+    }
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(37,99,235,0.6);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.08em;
+      color: white;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+    .footer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(37,99,235,0.15);
+      border: 1px solid rgba(37,99,235,0.25);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--blue-electric);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 10px; }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+      .about-grid, .contact-inner, .creds-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .hero h1 { font-size: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">REF<span>BEE</span></a>
+      <ul class="nav-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html" class="nav-cta">Get a Quote</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-grid-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Black-Owned &amp; Female-Led &nbsp;·&nbsp; Kuruman, Northern Cape
+      </div>
+      <h1>
+        Building<br>
+        <span class="accent-line">Infrastructure</span><br>
+        That Lasts
+      </h1>
+      <p class="hero-sub">Construction · Mining · Plant Hire · Supply &amp; Delivery. Driving growth for marginalized communities across the Northern Cape.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">
+          <i class="fas fa-paper-plane"></i> Get a Quote
+        </a>
+        <a href="#services" class="btn-ghost">
+          <i class="fas fa-hard-hat"></i> Our Services
+        </a>
+      </div>
+    </div>
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+      <div class="stats-inner">
+        <div class="stat-item">
+          <div class="stat-number">14<span>+</span></div>
+          <div class="stat-label">Major Clients</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">B<span>-BBEE 2</span></div>
+          <div class="stat-label">Contributor Level</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">6<span>CE</span></div>
+          <div class="stat-label">CIDB Graded</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100<span>%</span></div>
+          <div class="stat-label">Black Female Owned</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TICKER CREDENTIALS -->
+  <div class="cred-strip">
+    <div class="cred-ticker" id="ticker">
+      <div class="cred-item"><i class="fas fa-certificate"></i> B-BBEE Level 2 Contributor</div>
+      <div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-hard-hat"></i> CIDB: 3GB PE | 5SQ PE | 6CE PE | 1EP PE</div>
+      <div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-check-circle"></i> NHBRC Registered</div>
+      <div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-database"></i> CSD Registered</div>
+      <div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-file-contract"></i> Letter of Good Standing</div>
+      <div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-map-marker-alt"></i> Kuruman, Northern Cape 8460</div>
+      <div class="cred-dot"></div>
+      <!-- duplicate for infinite scroll -->
+      <div class="cred-item"><i class="fas fa-certificate"></i> B-BBEE Level 2 Contributor</div>
+      <div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-hard-hat"></i> CIDB: 3GB PE | 5SQ PE | 6CE PE | 1EP PE</div>
+      <div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-check-circle"></i> NHBRC Registered</div>
+      <div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-database"></i> CSD Registered</div>
+      <div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-file-contract"></i> Letter of Good Standing</div>
+      <div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-map-marker-alt"></i> Kuruman, Northern Cape 8460</div>
+      <div class="cred-dot"></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="about-wrap" id="about">
+    <section>
+      <div class="about-grid">
+        <div class="about-image-block reveal">
+          <img
+            class="about-img"
+            src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=900&q=80"
+            alt="Construction site with workers"
+          >
+          <div class="about-img-overlay"></div>
+          <div class="about-img-badge">
+            <div class="big">Est.</div>
+            <div class="big" style="color:var(--blue-electric)">2018</div>
+            <div class="small">Refbee Consulting</div>
+          </div>
+          <div class="about-corner-badge">PDI Driven</div>
+        </div>
+        <div class="about-text reveal">
+          <div class="section-label">About Refbee Consulting</div>
+          <h2 class="section-title">A Foundation Built on <span class="blue">Purpose</span></h2>
+          <p style="margin-top:1.5rem">Refbee Consulting is a <strong>100% black-owned company</strong> founded and led by a young female South African entrepreneur. We deliver infrastructure excellence aligned with the Government's vision for the <strong>Development of Previously Disadvantaged Individuals</strong> and marginalized communities.</p>
+          <p>From heavy civil works and mining site development to precision renovations and reliable supply chains — our team brings dedication, technical skill, and a deep commitment to community upliftment to every project.</p>
+          <p><strong>Our pledge:</strong> To establish lasting relationships by exceeding expectations and gaining trust through exceptional performance.</p>
+          <div class="values-grid">
+            <div class="value-card">
+              <i class="fas fa-users"></i>
+              <h4>Competent Workforce</h4>
+              <p>Skilled, motivated teams on every site</p>
+            </div>
+            <div class="value-card">
+              <i class="fas fa-globe-africa"></i>
+              <h4>Culturally Diverse</h4>
+              <p>Integrated teams reflecting our communities</p>
+            </div>
+            <div class="value-card">
+              <i class="fas fa-chart-line"></i>
+              <h4>Efficient Operations</h4>
+              <p>Profitable delivery within agreed timelines</p>
+            </div>
+            <div class="value-card">
+              <i class="fas fa-handshake"></i>
+              <h4>Lasting Partnerships</h4>
+              <p>Trust built through consistent excellence</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="services-wrap" id="services">
+    <div class="services-inner">
+      <div class="reveal">
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">Comprehensive <span class="blue">Infrastructure</span><br>Solutions</h2>
+        <p style="color:rgba(255,255,255,0.5); margin-top:1rem; max-width:560px; font-size:1.05rem; line-height:1.7;">From massive earthworks to intricate renovations — Refbee delivers end-to-end capability across the full infrastructure lifecycle.</p>
+      </div>
+      <div class="services-grid reveal" style="transition-delay:0.15s">
+
+        <!-- Construction -->
+        <div class="service-card">
+          <div class="service-bg" style="background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=900&q=80');"></div>
+          <div class="service-overlay"></div>
+          <div class="service-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="service-content">
+            <div class="service-icon"><i class="fas fa-hard-hat"></i></div>
+            <div class="service-num">01 — Service</div>
+            <div class="service-name">Construction</div>
+            <div class="service-desc">Renovations, demolitions, roof refurbishment, classrooms, offices & ablution blocks. From concept to completion.</div>
+          </div>
+        </div>
+
+        <!-- Civil Work -->
+        <div class="service-card">
+          <div class="service-bg" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80');"></div>
+          <div class="service-overlay"></div>
+          <div class="service-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="service-content">
+            <div class="service-icon"><i class="fas fa-road"></i></div>
+            <div class="service-num">02 — Service</div>
+            <div class="service-name">Civil Works</div>
+            <div class="service-desc">Roads, stormwater dams, earthworks, routine road management and infrastructure maintenance.</div>
+          </div>
+        </div>
+
+        <!-- Mining -->
+        <div class="service-card">
+          <div class="service-bg" style="background-image: url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=900&q=80');"></div>
+          <div class="service-overlay"></div>
+          <div class="service-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="service-content">
+            <div class="service-icon"><i class="fas fa-industry"></i></div>
+            <div class="service-num">03 — Service</div>
+            <div class="service-name">Mining</div>
+            <div class="service-desc">Crusher concrete repairs, stormwater dams, workshop offices & mine site development.</div>
+          </div>
+        </div>
+
+        <!-- Fencing -->
+        <div class="service-card">
+          <div class="service-bg" style="background-image: url('https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=900&q=80');"></div>
+          <div class="service-overlay"></div>
+          <div class="service-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="service-content">
+            <div class="service-icon"><i class="fas fa-border-all"></i></div>
+            <div class="service-num">04 — Service</div>
+            <div class="service-name">Fencing</div>
+            <div class="service-desc">Security fencing, razor mesh wire (4.4km+ completed), perimeter protection for mines, schools & government sites.</div>
+          </div>
+        </div>
+
+        <!-- Electrical -->
+        <div class="service-card">
+          <div class="service-bg" style="background-image: url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=900&q=80');"></div>
+          <div class="service-overlay"></div>
+          <div class="service-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="service-content">
+            <div class="service-icon"><i class="fas fa-bolt"></i></div>
+            <div class="service-num">05 — Service</div>
+            <div class="service-name">Electrical</div>
+            <div class="service-desc">Electrical works including 1EP PE graded installations, power solutions for civil and mining projects.</div>
+          </div>
+        </div>
+
+        <!-- Plant Hire & Supply -->
+        <div class="service-card">
+          <div class="service-bg" style="background-image: url('https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?w=900&q=80');"></div>
+          <div class="service-overlay"></div>
+          <div class="service-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="service-content">
+            <div class="service-icon"><i class="fas fa-truck"></i></div>
+            <div class="service-num">06 — Service</div>
+            <div class="service-name">Plant Hire &amp; Supply</div>
+            <div class="service-desc">Heavy machinery hire, building materials, fencing, tiles and engineering consumables delivered across Northern Cape.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT REFERENCES -->
+  <div class="projects-wrap" id="references">
+    <div class="projects-inner">
+      <div class="reveal">
+        <div class="section-label">Track Record</div>
+        <h2 class="section-title">Trusted By <span class="blue">Industry Leaders</span></h2>
+        <p style="color:rgba(255,255,255,0.5); margin-top:1rem; max-width:560px; font-size:1.05rem; line-height:1.7;">From major mining houses to government departments — our 2023–2024 project portfolio speaks for itself.</p>
+      </div>
+      <div class="ref-table-wrap reveal" style="transition-delay:0.1s">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Client / Department</th>
+              <th>Scope of Work</th>
+              <th>Contact Reference</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="client-tag"><i class="fas fa-gem"></i> Mining</span><br>Beeshoek Mine</td>
+              <td>Demolishing Old Hostel Complex</td>
+              <td><span class="ref-phone">Danie Fourie · 079 507 4309</span></td>
+            </tr>
+            <tr>
+              <td><span class="client-tag"><i class="fas fa-gem"></i> Mining</span><br>South 32 Hotazel</td>
+              <td>Roof Refurbishment, Renovations at Hotazel Combined School, Houses Refurbishment, Landfill Fencing</td>
+              <td><span class="ref-phone">Melba Maarman / Marius Bekker<br>053 742 2038</span></td>
+            </tr>
+            <tr>
+              <td><span class="client-tag"><i class="fas fa-gem"></i> Mining</span><br>Kalagadi Mine</td>
+              <td>Tertiary Impact Crusher Concrete Repairs</td>
+              <td><span class="ref-phone">Vuyani Mpopo · 053 742 3814</span></td>
+            </tr>
+            <tr>
+              <td><span class="client-tag"><i class="fas fa-landmark"></i> Government</span><br>Dept of Roads & Public Works</td>
+              <td>Grass cutting 25.3km (Kathu–Deben), Routine Road Management (MR-0949), Roof repair District Office</td>
+              <td><span class="ref-phone">Mr Ramathebana / Owen Fielding<br>Lesego Kunene</span></td>
+            </tr>
+            <tr>
+              <td><span class="client-tag"><i class="fas fa-landmark"></i> Government</span><br>Dept of Education</td>
+              <td>Renovation of Classrooms &amp; Admin Block, Security Fencing (Gamohana, Dutton, Itshokeng)</td>
+              <td><span class="ref-phone">Mr Mawande Nkundla · 053 839 6500</span></td>
+            </tr>
+            <tr>
+              <td><span class="client-tag"><i class="fas fa-landmark"></i> Government</span><br>IDT (Glenred Primary)</td>
+              <td>Renovation of Ablution Block</td>
+              <td><span class="ref-phone">Mr Tebogo Oageng · 053 807 2668</span></td>
+            </tr>
+            <tr>
+              <td><span class="client-tag"><i class="fas fa-city"></i> Municipality</span><br>John Taolo Gaetsewe District</td>
+              <td>Supply &amp; Delivery of Building Material</td>
+              <td><span class="ref-phone">Mr Freddy Mocwagole · 053 712 8700</span></td>
+            </tr>
+            <tr>
+              <td><span class="client-tag"><i class="fas fa-city"></i> Municipality</span><br>Joe Morolong Local Municipality</td>
+              <td>Rural Water Programme — Khankhudung Village</td>
+              <td><span class="ref-phone">Mr Kameel (HT Pelatona) · 083 384 1022</span></td>
+            </tr>
+            <tr>
+              <td><span class="client-tag"><i class="fas fa-landmark"></i> Government</span><br>SASSA — Laxey Clinic</td>
+              <td>Repairs &amp; Renovations</td>
+              <td><span class="ref-phone">Mr Gamiet Aysen · 084 221 1014</span></td>
+            </tr>
+            <tr>
+              <td><span class="client-tag"><i class="fas fa-gem"></i> Mining</span><br>South32 Mamathwan Mine</td>
+              <td>Installation of Razor Mesh Wire Fence — 4.4km</td>
+              <td><span class="ref-phone">Mr Martin Maledu · 076 163 9987</span></td>
+            </tr>
+            <tr>
+              <td><span class="client-tag"><i class="fas fa-city"></i> Trust</span><br>JTG Development Trust</td>
+              <td>New Ablution Block (Shalana Primary), Renovations Maremane Primary, Cyber Lab Conversion</td>
+              <td><span class="ref-phone">Mr Tino Choche / Tshepo Mohapi</span></td>
+            </tr>
+            <tr>
+              <td><span class="client-tag"><i class="fas fa-gem"></i> Mining</span><br>Khumani Mine (Assmang)</td>
+              <td>Stormwater Dam Construction, Workshop Offices</td>
+              <td><span class="ref-phone">Johannes Joe Shuping · 053 723 8247</span></td>
+            </tr>
+            <tr>
+              <td><span class="client-tag"><i class="fas fa-landmark"></i> Government</span><br>Dept of Defence — Lohatlha</td>
+              <td>Supply Tiles Material, Repairs &amp; Renovations</td>
+              <td><span class="ref-phone">Mr Louis Du-Raan / Mr Rooibaatjie</span></td>
+            </tr>
+            <tr>
+              <td><span class="client-tag"><i class="fas fa-city"></i> Trust</span><br>Gamagara Developmental Trust</td>
+              <td>Routine Maintenance — Magobing / Magojaneng / Bendel Road</td>
+              <td><span class="ref-phone">Lesego Kunene · 053 773 9400</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="text-align:center; font-size:0.75rem; color:rgba(255,255,255,0.25); margin-top:1.5rem; font-style:italic;">*Full reference portfolio with completion certificates available on request · 2023–2024</p>
+    </div>
+  </div>
+
+  <!-- CREDENTIALS & ORGANOGRAM -->
+  <div class="creds-section" id="credentials">
+    <div class="creds-inner">
+      <div class="cidb-card reveal">
+        <div class="cidb-badge-big">B-<span>BBEE</span></div>
+        <div class="cidb-label">Level 2 Contributor · 100% Black Female Owned</div>
+        <div class="cidb-chips">
+          <div class="cidb-chip">3GB PE</div>
+          <div class="cidb-chip">5SQ PE</div>
+          <div class="cidb-chip">6CE PE</div>
+          <div class="cidb-chip">1EP PE</div>
+        </div>
+        <div class="cidb-extra">
+          <div class="cidb-row"><i class="fas fa-check-circle"></i> NHBRC Registered</div>
+          <div class="cidb-row"><i class="fas fa-check-circle"></i> CSD Registered</div>
+          <div class="cidb-row"><i class="fas fa-check-circle"></i> Letter of Good Standing</div>
+          <div class="cidb-row"><i class="fas fa-check-circle"></i> Tax Compliant</div>
+          <div class="cidb-row"><i class="fas fa-check-circle"></i> CIDB Grade 6CE PE</div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.1s">
+        <div class="section-label">Our Team Structure</div>
+        <h2 class="section-title">Built for <span class="blue">Execution</span></h2>
+        <p style="color:rgba(255,255,255,0.5); margin-top:1rem; margin-bottom:0; font-size:1rem; line-height:1.7;">Lean, effective management with strong governance and a dedicated workforce ensuring flawless project execution every time.</p>
+        <div class="org-tree">
+          <div class="org-node">
+            <div class="org-icon"><i class="fas fa-user-tie"></i></div>
+            <div class="org-text">
+              <h4>Founding Director</h4>
+              <p>Miss Refilwe Belang — 100% Owner &amp; Principal Decision Maker</p>
+            </div>
+          </div>
+          <div class="org-node">
+            <div class="org-icon"><i class="fas fa-sitemap"></i></div>
+            <div class="org-text">
+              <h4>Operations &amp; Project Management</h4>
+              <p>Skilled engineers, site supervisors &amp; project coordinators</p>
+            </div>
+          </div>
+          <div class="org-node">
+            <div class="org-icon"><i class="fas fa-helmet-safety"></i></div>
+            <div class="org-text">
+              <h4>Foremen &amp; Artisans</h4>
+              <p>Qualified civil &amp; mechanical workforce with trade certification</p>
+            </div>
+          </div>
+          <div class="org-node">
+            <div class="org-icon"><i class="fas fa-truck"></i></div>
+            <div class="org-text">
+              <h4>Logistics &amp; Supply Chain</h4>
+              <p>Plant hire unit, delivery fleet &amp; materials procurement</p>
+            </div>
+          </div>
+          <div class="org-node">
+            <div class="org-icon"><i class="fas fa-calculator"></i></div>
+            <div class="org-text">
+              <h4>Finance &amp; Administration</h4>
+              <p>Contract management, compliance &amp; financial controls</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-wrap" id="contact">
+    <div class="contact-bg"></div>
+    <div class="contact-overlay"></div>
+    <div class="contact-inner">
+      <div class="reveal">
+        <div class="section-label">Let's Work Together</div>
+        <h2 class="section-title">Ready to <span class="blue">Build</span><br>Something Great?</h2>
+        <p style="color:rgba(255,255,255,0.55); margin-top:1rem; font-size:1.05rem; line-height:1.7; max-width:420px;">For tenders, sub-contracting, collaborations or service inquiries — our team is ready to respond.</p>
+        <div class="contact-info-list">
+          <div class="contact-row">
+            <div class="contact-icon"><i class="fas fa-user-circle"></i></div>
+            <div class="contact-detail">
+              <h4>Founding Director</h4>
+              <p>Miss Refilwe Belang</p>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="contact-detail">
+              <h4>Physical Address</h4>
+              <p>C15, Bendel, Kuruman 8460</p>
+              <span class="sub">P.O. Box 1432, Kuruman 8460</span>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="contact-detail">
+              <h4>Contact Numbers</h4>
+              <p>053 832 5126 &nbsp;·&nbsp; 076 425 4414 &nbsp;·&nbsp; 071 302 7257</p>
+              <span class="sub">Fax: 086 416 9089</span>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-detail">
+              <h4>Email Address</h4>
+              <p>refilwe@refbeeconsulting.co.za</p>
+              <span class="sub">info@refbeeconsulting.co.za</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-card reveal" style="transition-delay:0.15s">
+        <div class="section-label">Send Us a Message</div>
+        <h3 style="font-family:'Bebas Neue'; font-size:2.2rem; letter-spacing:0.05em; margin-top:0.5rem; margin-bottom:1.5rem;">Quick Inquiry</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" placeholder="Your first name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" placeholder="Your last name">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="you@company.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-input" placeholder="+27 xx xxx xxxx">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service Required</label>
+          <select class="form-input" style="appearance:none; cursor:pointer;">
+            <option value="" disabled selected style="background:#0d1f3c;">Select a service...</option>
+            <option style="background:#0d1f3c;">Construction</option>
+            <option style="background:#0d1f3c;">Civil Works</option>
+            <option style="background:#0d1f3c;">Mining Services</option>
+            <option style="background:#0d1f3c;">Fencing</option>
+            <option style="background:#0d1f3c;">Electrical</option>
+            <option style="background:#0d1f3c;">Plant Hire</option>
+            <option style="background:#0d1f3c;">Supply & Delivery</option>
+            <option style="background:#0d1f3c;">General Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-input" placeholder="Describe your project or inquiry..."></textarea>
+        </div>
+        <button class="btn-submit">
+          <i class="fas fa-paper-plane" style="margin-right:0.5rem"></i> Send Message
+        </button>
+        <p style="font-size:0.75rem; color:rgba(255,255,255,0.3); text-align:center; margin-top:1rem;">
+          <i class="fas fa-shield-alt" style="margin-right:0.3rem; color:var(--blue-electric)"></i>
+          B-BBEE Level 2 · 100% Black Female Owned · CIDB Registered
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">REF<span>BEE</span> CONSULTING</div>
+      <div class="footer-copy">© 2025 Refbee Consulting — Kuruman, Northern Cape. All rights reserved.</div>
+      <div class="footer-badge"><i class="fas fa-award"></i> B-BBEE Level 2</div>
+    </div>
+  </footer>
+
+  <script>
+    // NAV scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // Staggered reveal for children
+    document.querySelectorAll('.values-grid .value-card').forEach((card, i) => {
+      card.style.transitionDelay = `${i * 0.1}s`;
+    });
+    document.querySelectorAll('.org-node').forEach((node, i) => {
+      node.style.transitionDelay = `${i * 0.08}s`;
+    });
+
+    // Submit button feedback
+    document.querySelector('.btn-submit').addEventListener('click', function() {
+      this.innerHTML = '<i class="fas fa-check" style="margin-right:0.5rem"></i> Message Sent!';
+      this.style.background = 'linear-gradient(135deg, #16a34a, #15803d)';
+      setTimeout(() => {
+        this.innerHTML = '<i class="fas fa-paper-plane" style="margin-right:0.5rem"></i> Send Message';
+        this.style.background = '';
+      }, 3000);
+    });
+  </script>
+</body>
+</html>

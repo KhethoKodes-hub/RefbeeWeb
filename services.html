@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refbee Consulting | Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #060f1e;
+      --navy-mid: #0d1f3c;
+      --navy-light: #122d52;
+      --blue: #1a4fa0;
+      --blue-bright: #2563eb;
+      --blue-electric: #3b82f6;
+      --steel: #90afd4;
+      --white: #f8faff;
+      --accent: #f0a500;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+    h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(6,15,30,0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.07); transition: all 0.4s ease; }
+    nav.scrolled { background: rgba(6,15,30,0.92); box-shadow: 0 4px 40px rgba(0,0,0,0.5); }
+    .nav-inner { max-width: 1400px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.08em; color: white; text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.3s; }
+    .nav-links a:hover { color: white; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: white; }
+    .nav-links a.active::after { width: 100%; background: var(--blue-electric); }
+    .nav-cta { background: linear-gradient(135deg, var(--blue-bright), var(--blue-electric)); color: white !important; padding: 0.55rem 1.4rem; border-radius: 6px; font-weight: 700 !important; letter-spacing: 0.06em !important; box-shadow: 0 4px 15px rgba(37,99,235,0.4); transition: all 0.2s !important; }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,99,235,0.6) !important; }
+    .nav-cta::after { display: none !important; }
+
+    /* HERO */
+    .hero { position: relative; height: 75vh; min-height: 580px; display: flex; align-items: center; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1800&q=80'); background-size: cover; background-position: center 40%; filter: brightness(0.28) saturate(0.7); animation: heroZoom 14s ease-in-out infinite alternate; }
+    @keyframes heroZoom { from { transform: scale(1.04); } to { transform: scale(1.1); } }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(6,15,30,0.93) 0%, rgba(13,31,60,0.72) 50%, rgba(26,79,160,0.2) 100%); }
+    .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px); background-size: 60px 60px; }
+    .hero-content { position: relative; z-index: 10; max-width: 1400px; margin: 0 auto; padding: 0 2rem; padding-top: 72px; width: 100%; }
+    .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--steel); margin-bottom: 1.5rem; animation: fadeSlideUp 0.7s ease both; }
+    .breadcrumb a { color: var(--steel); text-decoration: none; transition: color 0.2s; }
+    .breadcrumb a:hover { color: white; }
+    .breadcrumb span { color: var(--blue-electric); }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.15); border-radius: 100px; padding: 0.45rem 1.1rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--steel); margin-bottom: 1.2rem; animation: fadeSlideUp 0.8s 0.05s ease both; }
+    .hero-badge .dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(1.4); } }
+    .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.5rem, 8vw, 7rem); line-height: 0.92; letter-spacing: 0.02em; color: white; animation: fadeSlideUp 0.9s 0.1s ease both; }
+    .hero h1 .blue-line { display: block; background: linear-gradient(90deg, var(--blue-electric), var(--steel)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,0.6); max-width: 520px; line-height: 1.7; margin-top: 1.2rem; animation: fadeSlideUp 0.9s 0.2s ease both; }
+    .hero-actions { display: flex; gap: 1rem; margin-top: 2.2rem; flex-wrap: wrap; animation: fadeSlideUp 0.9s 0.3s ease both; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.6rem; background: linear-gradient(135deg, var(--blue-bright), #1d4ed8); color: white; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.85rem 1.8rem; border-radius: 8px; text-decoration: none; box-shadow: 0 8px 30px rgba(37,99,235,0.5); transition: all 0.3s ease; position: relative; overflow: hidden; }
+    .btn-primary::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s; }
+    .btn-primary:hover::before { left: 100%; }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(37,99,235,0.6); }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 0.6rem; background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); color: white; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.85rem 1.8rem; border-radius: 8px; text-decoration: none; transition: all 0.3s ease; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.4); transform: translateY(-3px); }
+
+    /* HERO STATS */
+    .hero-stats { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(6,15,30,0.75); backdrop-filter: blur(20px); border-top: 1px solid rgba(255,255,255,0.07); z-index: 10; }
+    .hero-stats-inner { max-width: 1400px; margin: 0 auto; padding: 0 2rem; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat-item { padding: 1.3rem 1rem; border-right: 1px solid rgba(255,255,255,0.07); text-align: center; }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: white; line-height: 1; }
+    .stat-num span { color: var(--accent); }
+    .stat-lbl { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--steel); margin-top: 0.15rem; }
+
+    /* TICKER */
+    .cred-strip { background: linear-gradient(90deg, var(--navy-mid), var(--navy-light), var(--navy-mid)); border-bottom: 1px solid rgba(255,255,255,0.05); padding: 1rem 2rem; overflow: hidden; }
+    .cred-ticker { display: flex; gap: 3rem; animation: ticker 30s linear infinite; width: max-content; }
+    .cred-ticker:hover { animation-play-state: paused; }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .cred-item { display: flex; align-items: center; gap: 0.6rem; white-space: nowrap; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel); }
+    .cred-item i { color: var(--accent); }
+    .cred-dot { width: 4px; height: 4px; background: rgba(255,255,255,0.2); border-radius: 50%; }
+
+    /* COMMON */
+    .section-label { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-electric); margin-bottom: 1rem; }
+    .section-label::before { content: ''; width: 24px; height: 2px; background: var(--blue-electric); }
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 0.95; letter-spacing: 0.02em; color: white; }
+    .section-title .blue { color: var(--blue-electric); }
+
+    /* CORE SERVICES FULL-IMAGE GRID */
+    .core-section { background: #060f1e; padding: 8rem 2rem; }
+    .core-inner { max-width: 1400px; margin: 0 auto; }
+    .core-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; margin-top: 4rem; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.5); }
+    .core-card { position: relative; height: 400px; overflow: hidden; cursor: pointer; }
+    .core-card.wide { grid-column: span 2; }
+    .core-card.tall { height: 500px; }
+    .core-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(0.32) saturate(0.7); transition: all 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1); }
+    .core-card:hover .core-bg { filter: brightness(0.58) saturate(1); transform: scale(1.07); }
+    .core-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,15,30,0.97) 0%, rgba(13,31,60,0.5) 55%, transparent 100%); transition: background 0.4s ease; }
+    .core-card:hover .core-overlay { background: linear-gradient(to top, rgba(6,15,30,0.99) 0%, rgba(26,79,160,0.55) 55%, rgba(37,99,235,0.1) 100%); }
+    .core-content { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 2.2rem; z-index: 2; }
+    .core-icon { width: 56px; height: 56px; background: rgba(37,99,235,0.2); backdrop-filter: blur(10px); border: 1px solid rgba(37,99,235,0.4); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--blue-electric); margin-bottom: 1rem; transition: all 0.3s ease; }
+    .core-card:hover .core-icon { background: rgba(37,99,235,0.4); border-color: var(--blue-electric); transform: scale(1.1) rotate(-5deg); }
+    .core-num { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-electric); margin-bottom: 0.3rem; }
+    .core-name { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.05em; color: white; line-height: 1; }
+    .core-desc { font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.65; margin-top: 0.6rem; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.45s ease, opacity 0.35s ease; }
+    .core-card:hover .core-desc { max-height: 100px; opacity: 1; }
+    .core-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+    .core-tag { background: rgba(37,99,235,0.2); border: 1px solid rgba(37,99,235,0.3); border-radius: 100px; padding: 0.2rem 0.7rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-electric); transition: all 0.2s; }
+    .core-card:hover .core-tag { background: rgba(37,99,235,0.35); border-color: var(--blue-electric); }
+    .core-arrow { position: absolute; top: 1.5rem; right: 1.5rem; width: 38px; height: 38px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: rgba(255,255,255,0.35); transition: all 0.3s ease; }
+    .core-card:hover .core-arrow { background: var(--blue-electric); border-color: var(--blue-electric); color: white; transform: rotate(45deg); }
+
+    /* CAPABILITIES */
+    .cap-section { background: linear-gradient(180deg, #060f1e 0%, #091525 100%); padding: 8rem 2rem; position: relative; overflow: hidden; }
+    .cap-section::before { content: ''; position: absolute; top: -150px; right: -150px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(37,99,235,0.07) 0%, transparent 70%); pointer-events: none; }
+    .cap-inner { max-width: 1400px; margin: 0 auto; }
+    .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+    .cap-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 2.2rem; position: relative; overflow: hidden; transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1); cursor: default; }
+    .cap-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--blue-electric), transparent); opacity: 0; transition: opacity 0.3s; }
+    .cap-card:hover { background: rgba(37,99,235,0.08); border-color: rgba(37,99,235,0.25); transform: translateY(-8px); box-shadow: 0 30px 60px rgba(0,0,0,0.3); }
+    .cap-card:hover::before { opacity: 1; }
+    .cap-icon { width: 54px; height: 54px; background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.3); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: var(--blue-electric); margin-bottom: 1.3rem; transition: all 0.3s; }
+    .cap-card:hover .cap-icon { background: rgba(37,99,235,0.3); transform: scale(1.1); }
+    .cap-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; font-weight: 700; color: white; margin-bottom: 0.6rem; }
+    .cap-card p { font-size: 0.9rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .cap-card-num { position: absolute; top: 1rem; right: 1.2rem; font-family: 'Bebas Neue', sans-serif; font-size: 4.5rem; color: rgba(255,255,255,0.03); line-height: 1; }
+
+    /* HIGHLIGHTS */
+    .highlights-section { background: #060f1e; padding: 7rem 2rem; position: relative; }
+    .highlights-section::after { content: ''; position: absolute; bottom: -100px; left: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(37,99,235,0.06) 0%, transparent 70%); pointer-events: none; }
+    .highlights-inner { max-width: 1400px; margin: 0 auto; }
+    .highlights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+    .highlight-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; overflow: hidden; transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1); }
+    .highlight-card:hover { background: rgba(37,99,235,0.08); border-color: rgba(37,99,235,0.3); transform: translateY(-8px); box-shadow: 0 30px 60px rgba(0,0,0,0.4); }
+    .highlight-img { width: 100%; height: 180px; object-fit: cover; filter: brightness(0.6) saturate(0.75); transition: all 0.5s ease; }
+    .highlight-card:hover .highlight-img { filter: brightness(0.85) saturate(1); transform: scale(1.04); }
+    .highlight-img-wrap { overflow: hidden; }
+    .highlight-body { padding: 1.6rem; }
+    .highlight-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.25); border-radius: 6px; padding: 0.2rem 0.6rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-electric); margin-bottom: 0.8rem; }
+    .highlight-body h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; font-weight: 700; color: white; margin-bottom: 0.5rem; }
+    .highlight-body p { font-size: 0.87rem; color: rgba(255,255,255,0.5); line-height: 1.65; }
+    .highlight-check { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; font-size: 0.8rem; font-weight: 700; color: #22c55e; }
+    .highlight-check i { font-size: 0.75rem; }
+
+    /* PROCESS */
+    .process-section { background: linear-gradient(135deg, #091525, #060f1e); padding: 8rem 2rem; position: relative; overflow: hidden; }
+    .process-inner { max-width: 1400px; margin: 0 auto; }
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5px; margin-top: 4rem; border-radius: 20px; overflow: hidden; }
+    .process-card { background: rgba(13,31,60,0.5); border: 1px solid rgba(255,255,255,0.06); padding: 2.8rem 2rem; position: relative; overflow: hidden; transition: all 0.4s ease; }
+    .process-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--blue-electric), transparent); opacity: 0; transition: opacity 0.3s; }
+    .process-card:hover { background: rgba(37,99,235,0.1); border-color: rgba(37,99,235,0.25); }
+    .process-card:hover::after { opacity: 1; }
+    .process-card:hover .process-step-num { color: rgba(37,99,235,0.12); }
+    .process-step-num { font-family: 'Bebas Neue', sans-serif; font-size: 7rem; color: rgba(255,255,255,0.03); line-height: 1; position: absolute; top: 0.5rem; right: 1rem; transition: color 0.4s; }
+    .process-circle { width: 52px; height: 52px; background: linear-gradient(135deg, var(--blue-bright), var(--blue-electric)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: white; margin-bottom: 1.4rem; box-shadow: 0 8px 20px rgba(37,99,235,0.4); transition: all 0.3s ease; }
+    .process-card:hover .process-circle { transform: scale(1.1); box-shadow: 0 12px 30px rgba(37,99,235,0.6); }
+    .process-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; font-weight: 700; color: white; margin-bottom: 0.7rem; }
+    .process-card p { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .process-connector { display: none; }
+
+    /* CREDENTIALS STRIP */
+    .cert-section { background: #060f1e; padding: 5rem 2rem; border-top: 1px solid rgba(255,255,255,0.05); }
+    .cert-inner { max-width: 1400px; margin: 0 auto; }
+    .cert-row { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 3rem; }
+    .cert-chip { display: flex; align-items: center; gap: 0.8rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1rem 1.5rem; transition: all 0.3s ease; cursor: default; }
+    .cert-chip:hover { background: rgba(37,99,235,0.12); border-color: rgba(37,99,235,0.3); transform: translateY(-4px); }
+    .cert-chip-icon { width: 40px; height: 40px; background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.25); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; color: var(--blue-electric); flex-shrink: 0; transition: all 0.3s; }
+    .cert-chip:hover .cert-chip-icon { background: rgba(37,99,235,0.3); }
+    .cert-chip-text h4 { font-size: 0.88rem; font-weight: 700; color: white; }
+    .cert-chip-text p { font-size: 0.72rem; color: rgba(255,255,255,0.4); margin-top: 0.1rem; }
+
+    /* CONTACT SECTION */
+    .quote-section { position: relative; padding: 8rem 2rem; overflow: hidden; }
+    .quote-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1800&q=80'); background-size: cover; background-position: center; filter: brightness(0.18) saturate(0.5); }
+    .quote-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(6,15,30,0.97) 0%, rgba(13,31,60,0.9) 50%, rgba(6,15,30,0.96) 100%); }
+    .quote-inner { position: relative; z-index: 10; max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+    .quote-info p { color: rgba(255,255,255,0.55); font-size: 1.05rem; line-height: 1.75; margin-top: 1rem; max-width: 420px; }
+    .contact-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-row { display: flex; align-items: flex-start; gap: 1.2rem; padding: 1.2rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; transition: all 0.3s ease; }
+    .contact-row:hover { background: rgba(37,99,235,0.1); border-color: rgba(37,99,235,0.3); transform: translateX(6px); }
+    .contact-icon { width: 44px; height: 44px; background: rgba(37,99,235,0.2); border: 1px solid rgba(37,99,235,0.35); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; color: var(--blue-electric); flex-shrink: 0; }
+    .contact-detail h4 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--steel); }
+    .contact-detail p { font-size: 0.9rem; color: white; margin-top: 0.2rem; font-weight: 500; }
+    .quote-form-card { background: rgba(255,255,255,0.04); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 2.5rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-label { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--steel); margin-bottom: 0.5rem; }
+    .form-input { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 0.85rem 1rem; font-family: 'Barlow', sans-serif; font-size: 0.9rem; color: white; outline: none; transition: all 0.25s ease; }
+    .form-input::placeholder { color: rgba(255,255,255,0.25); }
+    .form-input:focus { border-color: var(--blue-electric); background: rgba(37,99,235,0.07); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    textarea.form-input { resize: vertical; min-height: 90px; }
+    .btn-submit { width: 100%; background: linear-gradient(135deg, var(--blue-bright), #1d4ed8); border: none; color: white; font-family: 'Barlow', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 1rem; border-radius: 10px; cursor: pointer; margin-top: 0.3rem; transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(37,99,235,0.4); }
+    .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(37,99,235,0.6); }
+
+    /* FOOTER */
+    footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.05); padding: 2rem 2rem; }
+    .footer-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.08em; color: white; }
+    .footer-logo span { color: var(--accent); }
+    .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+    .footer-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.25); padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.7rem; font-weight: 700; color: var(--blue-electric); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 10px; }
+
+    @media (max-width: 1024px) {
+      .core-grid { grid-template-columns: 1fr 1fr; }
+      .core-card.wide { grid-column: span 2; }
+      .cap-grid, .highlights-grid { grid-template-columns: 1fr 1fr; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .quote-inner { grid-template-columns: 1fr; gap: 3rem; }
+    }
+    @media (max-width: 640px) {
+      .core-grid, .cap-grid, .highlights-grid, .process-grid { grid-template-columns: 1fr; }
+      .core-card.wide { grid-column: span 1; }
+      .hero-stats-inner { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">REF<span>BEE</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="index.html#references">Projects</a></li>
+        <li><a href="index.html#contact" class="nav-cta">Get a Quote</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fas fa-chevron-right" style="font-size:0.6rem; color:rgba(255,255,255,0.3)"></i>
+        <span>Services</span>
+      </div>
+      <div class="hero-badge">
+        <span class="dot"></span>
+        CIDB Graded · B-BBEE Level 2
+      </div>
+      <h1>
+        End-to-End<br>
+        <span class="blue-line">Infrastructure</span><br>
+        Solutions
+      </h1>
+      <p class="hero-sub">From heavy civil works and mining support to precision fencing, electrical installations and reliable supply chains — Refbee delivers across every discipline.</p>
+      <div class="hero-actions">
+        <a href="#core-services" class="btn-primary"><i class="fas fa-hard-hat"></i> Our Services</a>
+        <a href="#quote" class="btn-ghost"><i class="fas fa-file-alt"></i> Request a Quote</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stats-inner">
+        <div class="stat-item"><div class="stat-num">6<span>+</span></div><div class="stat-lbl">Service Disciplines</div></div>
+        <div class="stat-item"><div class="stat-num">6<span>CE</span></div><div class="stat-lbl">Highest CIDB Grade</div></div>
+        <div class="stat-item"><div class="stat-num">25<span>+</span></div><div class="stat-lbl">Projects Completed</div></div>
+        <div class="stat-item"><div class="stat-num">14<span>+</span></div><div class="stat-lbl">Major Clients Served</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="cred-strip">
+    <div class="cred-ticker">
+      <div class="cred-item"><i class="fas fa-hard-hat"></i> Construction &amp; Demolitions</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-industry"></i> Mining Infrastructure</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-road"></i> Civil Works &amp; Roads</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-border-all"></i> Security Fencing</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-bolt"></i> Electrical Works</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-truck"></i> Plant Hire &amp; Supply</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-hard-hat"></i> Construction &amp; Demolitions</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-industry"></i> Mining Infrastructure</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-road"></i> Civil Works &amp; Roads</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-border-all"></i> Security Fencing</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-bolt"></i> Electrical Works</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-truck"></i> Plant Hire &amp; Supply</div><div class="cred-dot"></div>
+    </div>
+  </div>
+
+  <!-- CORE SERVICES IMAGE GRID -->
+  <div class="core-section" id="core-services">
+    <div class="core-inner">
+      <div class="reveal">
+        <div class="section-label">What We Deliver</div>
+        <h2 class="section-title">Six Pillars of <span class="blue">Infrastructure</span><br>Excellence</h2>
+        <p style="color:rgba(255,255,255,0.5); margin-top:1rem; max-width:540px; font-size:1.05rem; line-height:1.7;">Certified, experienced, and equipped for projects of any scale — from a single school renovation to a 4.4km mine perimeter fence.</p>
+      </div>
+      <div class="core-grid reveal" style="transition-delay:0.12s">
+
+        <!-- Construction — WIDE -->
+        <div class="core-card wide">
+          <div class="core-bg" style="background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=80');"></div>
+          <div class="core-overlay"></div>
+          <div class="core-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="core-content">
+            <div class="core-icon"><i class="fas fa-hard-hat"></i></div>
+            <div class="core-num">01 — Service</div>
+            <div class="core-name">Construction</div>
+            <div class="core-desc">Full-scale construction including renovations, demolitions, roof refurbishments, new classroom blocks, administration offices, and ablution facilities. Delivered on time, within budget, to spec.</div>
+            <div class="core-tags">
+              <span class="core-tag">Renovations</span>
+              <span class="core-tag">Demolitions</span>
+              <span class="core-tag">Roof Repairs</span>
+              <span class="core-tag">New Builds</span>
+              <span class="core-tag">Ablution Blocks</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mining -->
+        <div class="core-card">
+          <div class="core-bg" style="background-image: url('https://images.unsplash.com/photo-1464490983897-80b8ad210b91?w=900&q=80');"></div>
+          <div class="core-overlay"></div>
+          <div class="core-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="core-content">
+            <div class="core-icon"><i class="fas fa-industry"></i></div>
+            <div class="core-num">02 — Service</div>
+            <div class="core-name">Mining Support</div>
+            <div class="core-desc">Crusher concrete repairs, stormwater dams, workshop offices &amp; mine site development.</div>
+            <div class="core-tags">
+              <span class="core-tag">Crusher Repairs</span>
+              <span class="core-tag">Dam Construction</span>
+              <span class="core-tag">Mine Facilities</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Civil Works -->
+        <div class="core-card">
+          <div class="core-bg" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80');"></div>
+          <div class="core-overlay"></div>
+          <div class="core-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="core-content">
+            <div class="core-icon"><i class="fas fa-road"></i></div>
+            <div class="core-num">03 — Service</div>
+            <div class="core-name">Civil Works</div>
+            <div class="core-desc">Roads, earthworks, grass cutting, stormwater and routine road management for public works.</div>
+            <div class="core-tags">
+              <span class="core-tag">Road Management</span>
+              <span class="core-tag">Earthworks</span>
+              <span class="core-tag">Drainage</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fencing -->
+        <div class="core-card">
+          <div class="core-bg" style="background-image: url('https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=900&q=80');"></div>
+          <div class="core-overlay"></div>
+          <div class="core-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="core-content">
+            <div class="core-icon"><i class="fas fa-border-all"></i></div>
+            <div class="core-num">04 — Service</div>
+            <div class="core-name">Fencing</div>
+            <div class="core-desc">Razor mesh wire, palisade and security fencing — 4.4km+ completed for mines, schools &amp; government sites.</div>
+            <div class="core-tags">
+              <span class="core-tag">Razor Mesh</span>
+              <span class="core-tag">Palisade</span>
+              <span class="core-tag">Security</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Electrical -->
+        <div class="core-card">
+          <div class="core-bg" style="background-image: url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=900&q=80');"></div>
+          <div class="core-overlay"></div>
+          <div class="core-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="core-content">
+            <div class="core-icon"><i class="fas fa-bolt"></i></div>
+            <div class="core-num">05 — Service</div>
+            <div class="core-name">Electrical</div>
+            <div class="core-desc">CIDB 1EP PE graded electrical installations across civil and mining projects.</div>
+            <div class="core-tags">
+              <span class="core-tag">1EP PE Graded</span>
+              <span class="core-tag">Installations</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plant Hire & Supply — WIDE -->
+        <div class="core-card wide">
+          <div class="core-bg" style="background-image: url('https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?w=1200&q=80');"></div>
+          <div class="core-overlay"></div>
+          <div class="core-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="core-content">
+            <div class="core-icon"><i class="fas fa-truck"></i></div>
+            <div class="core-num">06 — Service</div>
+            <div class="core-name">Plant Hire &amp; Supply</div>
+            <div class="core-desc">Heavy machinery hire, building materials, tiles, fencing stock and engineering consumables delivered reliably across the Northern Cape and beyond.</div>
+            <div class="core-tags">
+              <span class="core-tag">Heavy Machinery</span>
+              <span class="core-tag">Building Materials</span>
+              <span class="core-tag">Engineering Consumables</span>
+              <span class="core-tag">Logistics</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TECHNICAL CAPABILITIES -->
+  <div class="cap-section" id="capabilities">
+    <div class="cap-inner">
+      <div class="reveal">
+        <div class="section-label">Technical Depth</div>
+        <h2 class="section-title">Our <span class="blue">Capabilities</span></h2>
+        <p style="color:rgba(255,255,255,0.5); margin-top:1rem; max-width:520px; font-size:1.05rem; line-height:1.7;">Certified, experienced, and equipped for complex, multi-discipline projects across government, mining and private sectors.</p>
+      </div>
+      <div class="cap-grid reveal" style="transition-delay:0.1s">
+        <div class="cap-card">
+          <div class="cap-card-num">01</div>
+          <div class="cap-icon"><i class="fas fa-sitemap"></i></div>
+          <h3>Project Management</h3>
+          <p>End-to-end oversight from planning to handover — timelines, budgets, and quality standards met on every engagement.</p>
+        </div>
+        <div class="cap-card">
+          <div class="cap-card-num">02</div>
+          <div class="cap-icon"><i class="fas fa-drafting-compass"></i></div>
+          <h3>Civil &amp; Structural Works</h3>
+          <p>Concrete repairs, stormwater management, foundations, paving and structural refurbishments to CIDB 6CE PE standard.</p>
+        </div>
+        <div class="cap-card">
+          <div class="cap-card-num">03</div>
+          <div class="cap-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Security &amp; Perimeter Fencing</h3>
+          <p>Razor mesh, palisade and electrified perimeter solutions for industrial, educational and government sites.</p>
+        </div>
+        <div class="cap-card">
+          <div class="cap-card-num">04</div>
+          <div class="cap-icon"><i class="fas fa-tint"></i></div>
+          <h3>Rural Water Programmes</h3>
+          <p>Community water infrastructure in partnership with local municipalities — Khankhudung village and beyond.</p>
+        </div>
+        <div class="cap-card">
+          <div class="cap-card-num">05</div>
+          <div class="cap-icon"><i class="fas fa-school"></i></div>
+          <h3>Educational Facilities</h3>
+          <p>Classroom renovations, admin blocks, ablution upgrades, cyber lab conversions and full school refurbishments.</p>
+        </div>
+        <div class="cap-card">
+          <div class="cap-card-num">06</div>
+          <div class="cap-icon"><i class="fas fa-truck-pickup"></i></div>
+          <h3>Logistics &amp; Procurement</h3>
+          <p>Reliable supply and delivery of engineering consumables, building materials and plant across the Northern Cape.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT HIGHLIGHTS -->
+  <div class="highlights-section" id="highlights">
+    <div class="highlights-inner">
+      <div class="reveal">
+        <div class="section-label">Proven Track Record</div>
+        <h2 class="section-title">Recent Project <span class="blue">Highlights</span></h2>
+        <p style="color:rgba(255,255,255,0.5); margin-top:1rem; max-width:520px; font-size:1.05rem; line-height:1.7;">Demonstrated expertise across mining houses, government departments and development trusts — 2023–2024 portfolio.</p>
+      </div>
+      <div class="highlights-grid reveal" style="transition-delay:0.1s">
+
+        <div class="highlight-card">
+          <div class="highlight-img-wrap">
+            <img class="highlight-img" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="South32 Hotazel">
+          </div>
+          <div class="highlight-body">
+            <div class="highlight-badge"><i class="fas fa-gem"></i> Mining</div>
+            <h3>South32 Hotazel Mine</h3>
+            <p>Roof refurbishment, house renovations, landfill fencing and carport installations at Hotazel Combined School and residential units.</p>
+            <div class="highlight-check"><i class="fas fa-check-circle"></i> Completed 2023–2024</div>
+          </div>
+        </div>
+
+        <div class="highlight-card">
+          <div class="highlight-img-wrap">
+            <img class="highlight-img" src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80" alt="Dept of Education">
+          </div>
+          <div class="highlight-body">
+            <div class="highlight-badge"><i class="fas fa-landmark"></i> Government</div>
+            <h3>Dept of Education — 3 Schools</h3>
+            <p>Classroom and admin block renovations, security fencing supply &amp; installation at Gamohana, Dutton and Itshokeng Primary Schools.</p>
+            <div class="highlight-check"><i class="fas fa-check-circle"></i> Gamohana · Dutton · Itshokeng</div>
+          </div>
+        </div>
+
+        <div class="highlight-card">
+          <div class="highlight-img-wrap">
+            <img class="highlight-img" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&q=80" alt="Khumani Mine">
+          </div>
+          <div class="highlight-body">
+            <div class="highlight-badge"><i class="fas fa-gem"></i> Mining</div>
+            <h3>Khumani Mine (Assmang)</h3>
+            <p>Stormwater dam construction and workshop offices — major civil infrastructure for one of South Africa's largest iron ore mines.</p>
+            <div class="highlight-check"><i class="fas fa-check-circle"></i> Heavy civil works</div>
+          </div>
+        </div>
+
+        <div class="highlight-card">
+          <div class="highlight-img-wrap">
+            <img class="highlight-img" src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600&q=80" alt="South32 Mamathwan Fencing">
+          </div>
+          <div class="highlight-body">
+            <div class="highlight-badge"><i class="fas fa-gem"></i> Mining</div>
+            <h3>South32 Mamathwan — 4.4km Fence</h3>
+            <p>Full installation of razor mesh wire perimeter security fence across 4.4km of the mine boundary — completed on schedule.</p>
+            <div class="highlight-check"><i class="fas fa-check-circle"></i> 4.4km perimeter fencing</div>
+          </div>
+        </div>
+
+        <div class="highlight-card">
+          <div class="highlight-img-wrap">
+            <img class="highlight-img" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&q=80" alt="Rural Water Programme">
+          </div>
+          <div class="highlight-body">
+            <div class="highlight-badge"><i class="fas fa-city"></i> Municipality</div>
+            <h3>Rural Water Programme</h3>
+            <p>Sub-contracting under HT Pelatona for Joe Morolong Local Municipality — Khankhudung village water infrastructure development.</p>
+            <div class="highlight-check"><i class="fas fa-check-circle"></i> Community development</div>
+          </div>
+        </div>
+
+        <div class="highlight-card">
+          <div class="highlight-img-wrap">
+            <img class="highlight-img" src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&q=80" alt="Cyber Lab Conversion">
+          </div>
+          <div class="highlight-body">
+            <div class="highlight-badge"><i class="fas fa-landmark"></i> Development Trust</div>
+            <h3>Cyber Lab Conversion</h3>
+            <p>Full conversion of a computer lab at Itlotleng Commercial High School in Bendel — GDF Trust project creating digital access for learners.</p>
+            <div class="highlight-check"><i class="fas fa-check-circle"></i> Educational tech upgrade</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESS -->
+  <div class="process-section" id="process">
+    <div class="process-inner">
+      <div class="reveal">
+        <div class="section-label">How We Work</div>
+        <h2 class="section-title">Our Service <span class="blue">Approach</span></h2>
+        <p style="color:rgba(255,255,255,0.5); margin-top:1rem; max-width:520px; font-size:1.05rem; line-height:1.7;">A disciplined, client-first process from first contact through final handover — ensuring quality, compliance and satisfaction every time.</p>
+      </div>
+      <div class="process-grid reveal" style="transition-delay:0.1s">
+        <div class="process-card">
+          <div class="process-step-num">01</div>
+          <div class="process-circle">1</div>
+          <h3>Consultation</h3>
+          <p>We start by thoroughly understanding your project scope, compliance requirements, timelines and objectives before a single resource is committed.</p>
+        </div>
+        <div class="process-card">
+          <div class="process-step-num">02</div>
+          <div class="process-circle">2</div>
+          <h3>Planning &amp; Design</h3>
+          <p>Detailed resource allocation, scheduling, procurement planning and technical methodology are prepared to optimise delivery and minimise risk.</p>
+        </div>
+        <div class="process-card">
+          <div class="process-step-num">03</div>
+          <div class="process-circle">3</div>
+          <h3>Execution</h3>
+          <p>Our skilled workforce, plant and equipment are mobilised with rigorous on-site quality control, safety management and progress reporting throughout.</p>
+        </div>
+        <div class="process-card">
+          <div class="process-step-num">04</div>
+          <div class="process-circle">4</div>
+          <h3>Handover &amp; Support</h3>
+          <p>Final inspection, snag resolution, full documentation handover and post-project support — ensuring you're satisfied long after completion.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREDENTIALS STRIP -->
+  <div class="cert-section">
+    <div class="cert-inner">
+      <div class="reveal" style="text-align:center">
+        <div class="section-label" style="justify-content:center; margin-bottom:0.5rem">Our Accreditations</div>
+        <h2 class="section-title">Certified &amp; <span class="blue">Compliant</span></h2>
+        <p style="color:rgba(255,255,255,0.5); margin-top:0.8rem; font-size:1rem;">Every certification earned — verifying our competence, transformation and compliance.</p>
+      </div>
+      <div class="cert-row reveal" style="transition-delay:0.1s">
+        <div class="cert-chip">
+          <div class="cert-chip-icon"><i class="fas fa-certificate"></i></div>
+          <div class="cert-chip-text"><h4>CIDB 3GB PE</h4><p>General Building — Grade 3</p></div>
+        </div>
+        <div class="cert-chip">
+          <div class="cert-chip-icon"><i class="fas fa-certificate"></i></div>
+          <div class="cert-chip-text"><h4>CIDB 5SQ PE</h4><p>Specialist Works — Grade 5</p></div>
+        </div>
+        <div class="cert-chip">
+          <div class="cert-chip-icon"><i class="fas fa-hard-hat"></i></div>
+          <div class="cert-chip-text"><h4>CIDB 6CE PE</h4><p>Civil Engineering — Grade 6</p></div>
+        </div>
+        <div class="cert-chip">
+          <div class="cert-chip-icon"><i class="fas fa-bolt"></i></div>
+          <div class="cert-chip-text"><h4>CIDB 1EP PE</h4><p>Electrical Engineering — Grade 1</p></div>
+        </div>
+        <div class="cert-chip">
+          <div class="cert-chip-icon"><i class="fas fa-home"></i></div>
+          <div class="cert-chip-text"><h4>NHBRC</h4><p>Home Builders Registration</p></div>
+        </div>
+        <div class="cert-chip">
+          <div class="cert-chip-icon"><i class="fas fa-database"></i></div>
+          <div class="cert-chip-text"><h4>CSD Registered</h4><p>Central Supplier Database</p></div>
+        </div>
+        <div class="cert-chip">
+          <div class="cert-chip-icon"><i class="fas fa-award"></i></div>
+          <div class="cert-chip-text"><h4>B-BBEE Level 2</h4><p>100% Black Female Owned</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUOTE SECTION -->
+  <div class="quote-section" id="quote">
+    <div class="quote-bg"></div>
+    <div class="quote-overlay"></div>
+    <div class="quote-inner">
+      <div class="quote-info reveal">
+        <div class="section-label">Start Your Project</div>
+        <h2 class="section-title">Ready to <span class="blue">Build</span><br>Something Great?</h2>
+        <p>Contact Refbee Consulting for reliable, quality-driven infrastructure services. From mining to public works — we deliver excellence on time and within budget.</p>
+        <div class="contact-list">
+          <div class="contact-row">
+            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="contact-detail"><h4>Call Direct</h4><p>053 832 5126 · 076 425 4414 · 071 302 7257</p></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-detail"><h4>Email Us</h4><p>info@refbeeconsulting.co.za</p></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="contact-detail"><h4>Our Office</h4><p>C15, Bendel, Kuruman 8460</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="quote-form-card reveal" style="transition-delay:0.12s">
+        <div class="section-label">Quick Inquiry</div>
+        <h3 style="font-family:'Bebas Neue'; font-size:2.4rem; letter-spacing:0.05em; color:white; margin-top:0.5rem; margin-bottom:1.5rem;">Request a Quote</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-input" placeholder="Your first name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-input" placeholder="Your last name">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="you@company.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service Required</label>
+          <select class="form-input" style="appearance:none; cursor:pointer;">
+            <option value="" disabled selected style="background:#0d1f3c;">Select a service...</option>
+            <option style="background:#0d1f3c;">Construction</option>
+            <option style="background:#0d1f3c;">Mining Support</option>
+            <option style="background:#0d1f3c;">Civil Works</option>
+            <option style="background:#0d1f3c;">Security Fencing</option>
+            <option style="background:#0d1f3c;">Electrical Works</option>
+            <option style="background:#0d1f3c;">Plant Hire</option>
+            <option style="background:#0d1f3c;">Supply &amp; Delivery</option>
+            <option style="background:#0d1f3c;">General Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Project Description</label>
+          <textarea class="form-input" placeholder="Briefly describe your project or requirements..."></textarea>
+        </div>
+        <button class="btn-submit" id="submitBtn">
+          <i class="fas fa-paper-plane" style="margin-right:0.5rem"></i> Submit Inquiry
+        </button>
+        <p style="font-size:0.73rem; color:rgba(255,255,255,0.3); text-align:center; margin-top:1rem;">
+          <i class="fas fa-clock" style="color:var(--blue-electric); margin-right:0.3rem"></i>
+          We respond within 24 hours · B-BBEE Level 2 · CIDB Registered
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">REF<span>BEE</span> CONSULTING</div>
+      <div class="footer-copy">© 2025 Refbee Consulting — Construction · Mining · Plant Hire · Supply &amp; Delivery</div>
+      <div class="footer-badge"><i class="fas fa-award"></i> B-BBEE Level 2</div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    // Stagger children
+    document.querySelectorAll('.cap-card').forEach((c, i) => c.style.transitionDelay = `${i * 0.07}s`);
+    document.querySelectorAll('.highlight-card').forEach((c, i) => c.style.transitionDelay = `${i * 0.07}s`);
+    document.querySelectorAll('.cert-chip').forEach((c, i) => c.style.transitionDelay = `${i * 0.06}s`);
+
+    // Submit button feedback
+    document.getElementById('submitBtn').addEventListener('click', function() {
+      this.innerHTML = '<i class="fas fa-check" style="margin-right:0.5rem"></i> Inquiry Sent!';
+      this.style.background = 'linear-gradient(135deg, #16a34a, #15803d)';
+      setTimeout(() => {
+        this.innerHTML = '<i class="fas fa-paper-plane" style="margin-right:0.5rem"></i> Submit Inquiry';
+        this.style.background = '';
+      }, 3000);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refbee Consulting | Contact Us</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #060f1e;
+      --navy-mid: #0d1f3c;
+      --navy-light: #122d52;
+      --blue: #1a4fa0;
+      --blue-bright: #2563eb;
+      --blue-electric: #3b82f6;
+      --steel: #90afd4;
+      --white: #f8faff;
+      --accent: #f0a500;
+      --green: #22c55e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+    h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(6,15,30,0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.07); transition: all 0.4s ease; }
+    nav.scrolled { background: rgba(6,15,30,0.92); box-shadow: 0 4px 40px rgba(0,0,0,0.5); }
+    .nav-inner { max-width: 1400px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.08em; color: white; text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.3s; }
+    .nav-links a:hover { color: white; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: white; }
+    .nav-links a.active::after { width: 100%; background: var(--blue-electric); }
+    .nav-cta { background: linear-gradient(135deg, var(--blue-bright), var(--blue-electric)); color: white !important; padding: 0.55rem 1.4rem; border-radius: 6px; font-weight: 700 !important; letter-spacing: 0.06em !important; box-shadow: 0 4px 15px rgba(37,99,235,0.4); transition: all 0.2s !important; }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,99,235,0.6) !important; }
+    .nav-cta::after { display: none !important; }
+
+    /* HERO */
+    .hero { position: relative; height: 75vh; min-height: 580px; display: flex; align-items: center; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1800&q=80'); background-size: cover; background-position: center 35%; filter: brightness(0.25) saturate(0.65); animation: heroZoom 14s ease-in-out infinite alternate; }
+    @keyframes heroZoom { from { transform: scale(1.04); } to { transform: scale(1.1); } }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(6,15,30,0.94) 0%, rgba(13,31,60,0.75) 50%, rgba(26,79,160,0.2) 100%); }
+    .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px); background-size: 60px 60px; }
+    .hero-content { position: relative; z-index: 10; max-width: 1400px; margin: 0 auto; padding: 0 2rem; padding-top: 72px; width: 100%; }
+    .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--steel); margin-bottom: 1.5rem; animation: fadeSlideUp 0.7s ease both; }
+    .breadcrumb a { color: var(--steel); text-decoration: none; transition: color 0.2s; }
+    .breadcrumb a:hover { color: white; }
+    .breadcrumb span { color: var(--blue-electric); }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.15); border-radius: 100px; padding: 0.45rem 1.1rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--steel); margin-bottom: 1.2rem; animation: fadeSlideUp 0.8s 0.05s ease both; }
+    .hero-badge .dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(1.4); } }
+    .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.5rem, 8vw, 7rem); line-height: 0.92; letter-spacing: 0.02em; color: white; animation: fadeSlideUp 0.9s 0.1s ease both; }
+    .hero h1 .blue-line { display: block; background: linear-gradient(90deg, var(--blue-electric), var(--steel)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,0.6); max-width: 520px; line-height: 1.7; margin-top: 1.2rem; animation: fadeSlideUp 0.9s 0.2s ease both; }
+    .hero-actions { display: flex; gap: 1rem; margin-top: 2.2rem; flex-wrap: wrap; animation: fadeSlideUp 0.9s 0.3s ease both; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.6rem; background: linear-gradient(135deg, var(--blue-bright), #1d4ed8); color: white; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.85rem 1.8rem; border-radius: 8px; text-decoration: none; box-shadow: 0 8px 30px rgba(37,99,235,0.5); transition: all 0.3s ease; position: relative; overflow: hidden; }
+    .btn-primary::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s; }
+    .btn-primary:hover::before { left: 100%; }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(37,99,235,0.6); }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 0.6rem; background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); color: white; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.85rem 1.8rem; border-radius: 8px; text-decoration: none; transition: all 0.3s ease; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.4); transform: translateY(-3px); }
+
+    /* HERO STATS */
+    .hero-stats { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(6,15,30,0.75); backdrop-filter: blur(20px); border-top: 1px solid rgba(255,255,255,0.07); z-index: 10; }
+    .hero-stats-inner { max-width: 1400px; margin: 0 auto; padding: 0 2rem; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat-item { padding: 1.3rem 1rem; border-right: 1px solid rgba(255,255,255,0.07); text-align: center; }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: white; line-height: 1; }
+    .stat-num span { color: var(--accent); }
+    .stat-lbl { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--steel); margin-top: 0.15rem; }
+
+    /* TICKER */
+    .cred-strip { background: linear-gradient(90deg, var(--navy-mid), var(--navy-light), var(--navy-mid)); border-bottom: 1px solid rgba(255,255,255,0.05); padding: 1rem 2rem; overflow: hidden; }
+    .cred-ticker { display: flex; gap: 3rem; animation: ticker 30s linear infinite; width: max-content; }
+    .cred-ticker:hover { animation-play-state: paused; }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .cred-item { display: flex; align-items: center; gap: 0.6rem; white-space: nowrap; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel); }
+    .cred-item i { color: var(--accent); }
+    .cred-dot { width: 4px; height: 4px; background: rgba(255,255,255,0.2); border-radius: 50%; }
+
+    /* SECTION COMMONS */
+    .section-label { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-electric); margin-bottom: 1rem; }
+    .section-label::before { content: ''; width: 24px; height: 2px; background: var(--blue-electric); }
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 0.95; letter-spacing: 0.02em; color: white; }
+    .section-title .blue { color: var(--blue-electric); }
+
+    /* CONTACT CHANNELS */
+    .channels-section { background: #060f1e; padding: 8rem 2rem; position: relative; overflow: hidden; }
+    .channels-section::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(37,99,235,0.07) 0%, transparent 70%); pointer-events: none; }
+    .channels-inner { max-width: 1400px; margin: 0 auto; }
+    .channels-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 4rem; }
+    .channel-card {
+      background: rgba(255,255,255,0.03); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.07); border-radius: 20px;
+      padding: 2.2rem 1.6rem; text-align: center;
+      position: relative; overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      cursor: default;
+    }
+    .channel-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--blue-electric), transparent); opacity: 0; transition: opacity 0.3s; }
+    .channel-card:hover { background: rgba(37,99,235,0.09); border-color: rgba(37,99,235,0.3); transform: translateY(-10px); box-shadow: 0 30px 60px rgba(0,0,0,0.4); }
+    .channel-card:hover::after { opacity: 1; }
+    .channel-icon { width: 64px; height: 64px; background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.3); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--blue-electric); margin: 0 auto 1.4rem; transition: all 0.3s ease; }
+    .channel-card:hover .channel-icon { background: rgba(37,99,235,0.3); transform: scale(1.1) rotate(-5deg); }
+    .channel-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; font-weight: 700; color: white; margin-bottom: 1rem; }
+    .channel-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--steel); margin-bottom: 0.3rem; }
+    .channel-value { font-size: 0.9rem; color: rgba(255,255,255,0.8); font-weight: 500; margin-bottom: 0.8rem; }
+    .channel-divider { width: 30px; height: 1px; background: rgba(255,255,255,0.1); margin: 0.8rem auto; }
+
+    /* DIRECTOR SPOTLIGHT */
+    .director-section { background: linear-gradient(135deg, #091525, #060f1e); padding: 5rem 2rem; }
+    .director-inner { max-width: 1400px; margin: 0 auto; }
+    .director-card {
+      background: rgba(255,255,255,0.03); backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 24px;
+      padding: 2.5rem 3rem;
+      display: flex; align-items: center; gap: 3rem;
+      position: relative; overflow: hidden;
+      transition: all 0.4s ease;
+    }
+    .director-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(37,99,235,0.06) 0%, transparent 60%); pointer-events: none; }
+    .director-card:hover { border-color: rgba(37,99,235,0.2); box-shadow: 0 30px 60px rgba(0,0,0,0.3); }
+    .director-avatar { width: 100px; height: 100px; background: linear-gradient(135deg, var(--navy-light), var(--navy-mid)); border: 2px solid rgba(37,99,235,0.3); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: rgba(255,255,255,0.2); flex-shrink: 0; position: relative; }
+    .director-avatar::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(37,99,235,0.2) 0%, transparent 60%); border-radius: 18px; }
+    .director-badge { position: absolute; bottom: -0.6rem; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--navy); font-size: 0.55rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.25rem 0.6rem; border-radius: 100px; white-space: nowrap; }
+    .director-text { flex: 1; }
+    .director-text .role-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-electric); margin-bottom: 0.4rem; display: block; }
+    .director-text h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; letter-spacing: 0.04em; color: white; }
+    .director-text p { color: rgba(255,255,255,0.55); font-size: 0.95rem; line-height: 1.7; margin-top: 0.6rem; max-width: 520px; }
+    .director-contact { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .dir-link { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.25); border-radius: 8px; padding: 0.55rem 1rem; font-size: 0.82rem; font-weight: 600; color: white; text-decoration: none; transition: all 0.25s ease; }
+    .dir-link:hover { background: rgba(37,99,235,0.3); border-color: var(--blue-electric); transform: translateY(-2px); }
+    .dir-link i { color: var(--blue-electric); }
+    .director-quote { flex-shrink: 0; max-width: 280px; background: rgba(37,99,235,0.08); border: 1px solid rgba(37,99,235,0.15); border-radius: 16px; padding: 1.5rem; }
+    .director-quote .q { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--blue-electric); opacity: 0.4; line-height: 0.7; display: block; margin-bottom: 0.6rem; }
+    .director-quote p { font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.65; font-style: italic; }
+
+    /* MAIN FORM + SIDEBAR */
+    .form-section { background: #060f1e; padding: 8rem 2rem; }
+    .form-inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr; gap: 5rem; align-items: start; }
+    .form-card { background: rgba(255,255,255,0.04); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 2.8rem; }
+    .form-group { margin-bottom: 1.3rem; }
+    .form-label { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--steel); margin-bottom: 0.5rem; }
+    .form-input { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 0.9rem 1rem; font-family: 'Barlow', sans-serif; font-size: 0.92rem; color: white; outline: none; transition: all 0.25s ease; }
+    .form-input::placeholder { color: rgba(255,255,255,0.22); }
+    .form-input:focus { border-color: var(--blue-electric); background: rgba(37,99,235,0.07); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+    textarea.form-input { resize: vertical; min-height: 110px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit { width: 100%; background: linear-gradient(135deg, var(--blue-bright), #1d4ed8); border: none; color: white; font-family: 'Barlow', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 1.1rem; border-radius: 10px; cursor: pointer; margin-top: 0.5rem; transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(37,99,235,0.4); position: relative; overflow: hidden; }
+    .btn-submit::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent); transition: left 0.5s; }
+    .btn-submit:hover::before { left: 100%; }
+    .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(37,99,235,0.6); }
+
+    /* SIDEBAR */
+    .sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+    .sidebar-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; overflow: hidden; transition: all 0.3s ease; }
+    .sidebar-card:hover { border-color: rgba(37,99,235,0.25); background: rgba(37,99,235,0.05); }
+    .sidebar-header { background: linear-gradient(90deg, rgba(37,99,235,0.2), rgba(13,31,60,0.5)); padding: 1rem 1.5rem; display: flex; align-items: center; gap: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .sidebar-header i { color: var(--blue-electric); font-size: 1rem; }
+    .sidebar-header h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 700; color: white; letter-spacing: 0.05em; }
+    .sidebar-body { padding: 1.4rem 1.5rem; }
+
+    /* Hours Table */
+    .hours-row { display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+    .hours-time { font-size: 0.82rem; font-weight: 700; color: white; }
+    .hours-time.closed { color: rgba(255,255,255,0.3); }
+    .hours-time.appt { color: var(--accent); }
+    .hours-badge { display: flex; align-items: center; gap: 0.4rem; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.2); border-radius: 100px; padding: 0.3rem 0.8rem; font-size: 0.68rem; font-weight: 700; color: var(--green); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 1rem; }
+    .hours-badge .live-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+
+    /* Map */
+    .map-wrap { border-radius: 0; overflow: hidden; }
+    .map-wrap iframe { display: block; width: 100%; height: 220px; border: none; filter: grayscale(40%) brightness(0.8); transition: filter 0.4s ease; }
+    .sidebar-card:hover .map-wrap iframe { filter: grayscale(20%) brightness(0.95); }
+    .map-footer { padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+    .map-address { font-size: 0.82rem; color: rgba(255,255,255,0.65); }
+    .map-address strong { color: white; display: block; font-size: 0.88rem; }
+    .map-dir { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-electric); text-decoration: none; transition: all 0.2s; }
+    .map-dir:hover { color: white; transform: translateX(3px); }
+
+    /* Social */
+    .social-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.7rem; }
+    .social-btn { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 0.9rem 0.5rem; text-decoration: none; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); transition: all 0.3s ease; }
+    .social-btn:hover { background: rgba(37,99,235,0.15); border-color: rgba(37,99,235,0.3); color: white; transform: translateY(-4px); }
+    .social-btn i { font-size: 1.2rem; color: var(--blue-electric); }
+    .tender-note { margin-top: 1rem; padding: 0.9rem; background: rgba(240,165,0,0.08); border: 1px solid rgba(240,165,0,0.2); border-radius: 10px; font-size: 0.8rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+    .tender-note strong { color: var(--accent); }
+
+    /* FAQ */
+    .faq-section { background: linear-gradient(135deg, #091525, #060f1e); padding: 8rem 2rem; position: relative; overflow: hidden; }
+    .faq-section::after { content: ''; position: absolute; bottom: -100px; left: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(37,99,235,0.06) 0%, transparent 70%); pointer-events: none; }
+    .faq-inner { max-width: 1400px; margin: 0 auto; }
+    .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 4rem; }
+    .faq-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 2rem; transition: all 0.35s ease; cursor: default; position: relative; overflow: hidden; }
+    .faq-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--blue-electric), transparent); opacity: 0; transition: opacity 0.3s; }
+    .faq-card:hover { background: rgba(37,99,235,0.08); border-color: rgba(37,99,235,0.25); transform: translateY(-6px); box-shadow: 0 25px 50px rgba(0,0,0,0.3); }
+    .faq-card:hover::before { opacity: 1; }
+    .faq-icon { width: 46px; height: 46px; background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.25); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: var(--blue-electric); margin-bottom: 1.1rem; transition: all 0.3s; }
+    .faq-card:hover .faq-icon { background: rgba(37,99,235,0.3); transform: scale(1.1); }
+    .faq-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 700; color: white; margin-bottom: 0.5rem; }
+    .faq-card p { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+    /* CERT STRIP */
+    .cert-section { background: #060f1e; padding: 4rem 2rem; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .cert-inner { max-width: 1400px; margin: 0 auto; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .cert-pill { display: flex; align-items: center; gap: 0.6rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 100px; padding: 0.55rem 1.2rem; font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.65); transition: all 0.25s ease; }
+    .cert-pill:hover { background: rgba(37,99,235,0.12); border-color: rgba(37,99,235,0.3); color: white; transform: translateY(-3px); }
+    .cert-pill i { color: var(--blue-electric); }
+
+    /* FOOTER */
+    footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.05); padding: 2rem 2rem; }
+    .footer-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.08em; color: white; }
+    .footer-logo span { color: var(--accent); }
+    .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+    .footer-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.25); padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.7rem; font-weight: 700; color: var(--blue-electric); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--navy); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 10px; }
+
+    @media (max-width: 1024px) {
+      .channels-grid { grid-template-columns: 1fr 1fr; }
+      .form-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .director-card { flex-direction: column; gap: 2rem; }
+      .director-quote { max-width: 100%; }
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .channels-grid { grid-template-columns: 1fr; }
+      .hero-stats-inner { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">REF<span>BEE</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="index.html#references">Projects</a></li>
+        <li><a href="contact.html" class="active nav-cta">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fas fa-chevron-right" style="font-size:0.6rem; color:rgba(255,255,255,0.3)"></i>
+        <span>Contact Us</span>
+      </div>
+      <div class="hero-badge">
+        <span class="dot"></span>
+        We Respond Within 24 Hours
+      </div>
+      <h1>
+        Let's Start<br>
+        <span class="blue-line">Building</span><br>
+        Together
+      </h1>
+      <p class="hero-sub">Reach out for project inquiries, tenders, or collaborations. Refbee Consulting's team is ready to deliver excellence across construction, mining, plant hire and supply.</p>
+      <div class="hero-actions">
+        <a href="tel:0538325126" class="btn-primary"><i class="fas fa-phone-alt"></i> Call Us Now</a>
+        <a href="#contact-form" class="btn-ghost"><i class="fas fa-envelope"></i> Send a Message</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stats-inner">
+        <div class="stat-item"><div class="stat-num">24<span>hr</span></div><div class="stat-lbl">Response Time</div></div>
+        <div class="stat-item"><div class="stat-num">3<span>+</span></div><div class="stat-lbl">Contact Channels</div></div>
+        <div class="stat-item"><div class="stat-num">Mon<span>–Fri</span></div><div class="stat-lbl">Office Hours</div></div>
+        <div class="stat-item"><div class="stat-num">100<span>%</span></div><div class="stat-lbl">Client Focused</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="cred-strip">
+    <div class="cred-ticker">
+      <div class="cred-item"><i class="fas fa-phone-alt"></i> 053 832 5126</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-mobile-alt"></i> 076 425 4414 · 071 302 7257</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-envelope"></i> info@refbeeconsulting.co.za</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-map-marker-alt"></i> C15, Bendel, Kuruman 8460</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-fax"></i> Fax: 086 416 9089</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-clock"></i> Mon–Fri: 08:00–17:00</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-phone-alt"></i> 053 832 5126</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-mobile-alt"></i> 076 425 4414 · 071 302 7257</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-envelope"></i> info@refbeeconsulting.co.za</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-map-marker-alt"></i> C15, Bendel, Kuruman 8460</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-fax"></i> Fax: 086 416 9089</div><div class="cred-dot"></div>
+      <div class="cred-item"><i class="fas fa-clock"></i> Mon–Fri: 08:00–17:00</div><div class="cred-dot"></div>
+    </div>
+  </div>
+
+  <!-- CONTACT CHANNELS -->
+  <div class="channels-section" id="contact-info">
+    <div class="channels-inner">
+      <div class="reveal">
+        <div class="section-label">How to Reach Us</div>
+        <h2 class="section-title">Connect on <span class="blue">Any Channel</span></h2>
+        <p style="color:rgba(255,255,255,0.5); margin-top:1rem; max-width:520px; font-size:1.05rem; line-height:1.7;">Multiple ways to reach Refbee Consulting — we respond promptly to every inquiry, tender or collaboration request.</p>
+      </div>
+      <div class="channels-grid reveal" style="transition-delay:0.1s">
+
+        <div class="channel-card">
+          <div class="channel-icon"><i class="fas fa-phone-alt"></i></div>
+          <h3>Phone</h3>
+          <div class="channel-label">Main Office</div>
+          <div class="channel-value">053 832 5126</div>
+          <div class="channel-divider"></div>
+          <div class="channel-label">Mobile Lines</div>
+          <div class="channel-value">076 425 4414</div>
+          <div class="channel-value">071 302 7257</div>
+          <div class="channel-divider"></div>
+          <div class="channel-label">Fax</div>
+          <div class="channel-value" style="font-size:0.82rem;">086 416 9089</div>
+        </div>
+
+        <div class="channel-card">
+          <div class="channel-icon"><i class="fas fa-envelope"></i></div>
+          <h3>Email</h3>
+          <div class="channel-label">General Inquiries</div>
+          <div class="channel-value" style="font-size:0.82rem; word-break:break-all;">info@refbeeconsulting.co.za</div>
+          <div class="channel-divider"></div>
+          <div class="channel-label">Founding Director</div>
+          <div class="channel-value" style="font-size:0.82rem; word-break:break-all;">refilwe@refbeeconsulting.co.za</div>
+          <div class="channel-divider"></div>
+          <div class="channel-label">Response Time</div>
+          <div class="channel-value" style="color:var(--green);">Within 24 Hours</div>
+        </div>
+
+        <div class="channel-card">
+          <div class="channel-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <h3>Physical Address</h3>
+          <div class="channel-label">Street Address</div>
+          <div class="channel-value">C15, Bendel<br>Kuruman, 8460</div>
+          <div class="channel-divider"></div>
+          <div class="channel-label">Province</div>
+          <div class="channel-value">Northern Cape<br>South Africa</div>
+          <div class="channel-divider"></div>
+          <a href="https://www.google.com/maps/dir//Kuruman+8460+Northern+Cape" target="_blank" style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.75rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--blue-electric); text-decoration:none; transition:all 0.2s; margin-top:0.3rem;">
+            <i class="fas fa-directions"></i> Get Directions
+          </a>
+        </div>
+
+        <div class="channel-card">
+          <div class="channel-icon"><i class="fas fa-mailbox"></i></div>
+          <h3>Postal Address</h3>
+          <div class="channel-label">P.O. Box</div>
+          <div class="channel-value">P.O. Box 1432<br>Kuruman, 8460</div>
+          <div class="channel-divider"></div>
+          <div class="channel-label">For Tenders &amp; Documents</div>
+          <div class="channel-value" style="font-size:0.85rem; color:rgba(255,255,255,0.6);">All correspondence &amp; certified documents welcome</div>
+          <div class="channel-divider"></div>
+          <div class="channel-label">Registered Address</div>
+          <div class="channel-value" style="font-size:0.82rem;">Northern Cape, RSA</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- DIRECTOR SPOTLIGHT -->
+  <div class="director-section">
+    <div class="director-inner">
+      <div class="director-card reveal">
+        <div class="director-avatar">
+          <i class="fas fa-user"></i>
+          <div class="director-badge">Founding Director</div>
+        </div>
+        <div class="director-text">
+          <span class="role-tag">Direct Contact</span>
+          <h3>Miss Refilwe Belang</h3>
+          <p>Founder and 100% owner of Refbee Consulting. Miss Belang personally oversees major project engagements and strategic partnerships. For large contracts, tenders and senior inquiries, contact her directly.</p>
+          <div class="director-contact">
+            <a href="tel:0713027257" class="dir-link"><i class="fas fa-phone-alt"></i> 071 302 7257</a>
+            <a href="mailto:refilwe@refbeeconsulting.co.za" class="dir-link"><i class="fas fa-envelope"></i> Email Direct</a>
+            <div class="dir-link" style="cursor:default;"><i class="fas fa-map-marker-alt"></i> Kuruman, Northern Cape</div>
+          </div>
+        </div>
+        <div class="director-quote">
+          <span class="q">"</span>
+          <p>Committed to excellence, transformation, and delivering quality infrastructure for all South Africans — one project at a time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM + SIDEBAR -->
+  <div class="form-section" id="contact-form">
+    <div class="form-inner">
+
+      <!-- FORM -->
+      <div class="reveal">
+        <div class="section-label">Send a Message</div>
+        <h2 class="section-title">Project <span class="blue">Inquiry</span><br>Form</h2>
+        <p style="color:rgba(255,255,255,0.5); margin-top:1rem; margin-bottom:2.5rem; font-size:1.05rem; line-height:1.7;">For quotes, tender submissions, or general questions — complete the form and we'll respond within 24 hours.</p>
+
+        <div class="form-card">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name *</label>
+              <input type="text" class="form-input" placeholder="Your first name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name *</label>
+              <input type="text" class="form-input" placeholder="Your last name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Company / Organization</label>
+            <input type="text" class="form-input" placeholder="Company or department name">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input type="email" class="form-input" placeholder="you@company.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-input" placeholder="+27 xx xxx xxxx">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Service Required *</label>
+            <select class="form-input" style="appearance:none; cursor:pointer;">
+              <option value="" disabled selected style="background:#0d1f3c;">Select a service...</option>
+              <option style="background:#0d1f3c;">Construction &amp; Renovations</option>
+              <option style="background:#0d1f3c;">Mining Support Services</option>
+              <option style="background:#0d1f3c;">Civil Works &amp; Roads</option>
+              <option style="background:#0d1f3c;">Security Fencing</option>
+              <option style="background:#0d1f3c;">Electrical Works</option>
+              <option style="background:#0d1f3c;">Plant Hire</option>
+              <option style="background:#0d1f3c;">Supply &amp; Delivery</option>
+              <option style="background:#0d1f3c;">Tender / Procurement</option>
+              <option style="background:#0d1f3c;">General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Project Description *</label>
+            <textarea class="form-input" placeholder="Describe your project, scope of work, location and any key requirements..."></textarea>
+          </div>
+          <button class="btn-submit" id="submitBtn">
+            <i class="fas fa-paper-plane" style="margin-right:0.5rem"></i> Send Message
+          </button>
+          <p style="font-size:0.72rem; color:rgba(255,255,255,0.25); text-align:center; margin-top:1rem;">
+            <i class="fas fa-lock" style="color:var(--blue-electric); margin-right:0.3rem"></i>
+            Your information is confidential and never shared with third parties.
+          </p>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="sidebar reveal" style="transition-delay:0.12s">
+
+        <!-- Business Hours -->
+        <div class="sidebar-card">
+          <div class="sidebar-header">
+            <i class="fas fa-clock"></i>
+            <h4>Business Hours</h4>
+          </div>
+          <div class="sidebar-body">
+            <div class="hours-row">
+              <span class="hours-day">Monday</span>
+              <span class="hours-time">08:00 – 17:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Tuesday</span>
+              <span class="hours-time">08:00 – 17:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Wednesday</span>
+              <span class="hours-time">08:00 – 17:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Thursday</span>
+              <span class="hours-time">08:00 – 17:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Friday</span>
+              <span class="hours-time">08:00 – 17:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Saturday</span>
+              <span class="hours-time appt">By Appointment</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Sunday &amp; Public Holidays</span>
+              <span class="hours-time closed">Closed</span>
+            </div>
+            <div class="hours-badge">
+              <span class="live-dot"></span>
+              Urgent: 076 425 4414
+            </div>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="sidebar-card map-wrap" style="border-radius:18px; overflow:hidden;">
+          <div class="sidebar-header">
+            <i class="fas fa-map-marked-alt"></i>
+            <h4>Our Location</h4>
+          </div>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3568.123456789!2d23.4333!3d-27.4667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e9b0000000!2sKuruman%2C+Northern+Cape%2C+South+Africa!5e0!3m2!1sen!2sza!4v1700000000000"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <div class="map-footer">
+            <div class="map-address">
+              <strong>C15, Bendel, Kuruman 8460</strong>
+              Northern Cape, South Africa
+            </div>
+            <a href="https://www.google.com/maps/dir//Kuruman+Northern+Cape" target="_blank" class="map-dir">
+              Directions <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Social -->
+        <div class="sidebar-card">
+          <div class="sidebar-header">
+            <i class="fas fa-share-nodes"></i>
+            <h4>Connect With Us</h4>
+          </div>
+          <div class="sidebar-body">
+            <div class="social-grid">
+              <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i>Facebook</a>
+              <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i>LinkedIn</a>
+              <a href="#" class="social-btn"><i class="fab fa-twitter"></i>Twitter</a>
+              <a href="https://wa.me/27764254414" class="social-btn"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+            </div>
+            <div class="tender-note">
+              <strong>📋 Tender Submissions:</strong> For procurement and tender documents, email <strong>info@refbeeconsulting.co.za</strong> with your reference number and all relevant documentation attached.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <div class="faq-inner">
+      <div class="reveal">
+        <div class="section-label">Common Questions</div>
+        <h2 class="section-title">Frequently Asked <span class="blue">Questions</span></h2>
+        <p style="color:rgba(255,255,255,0.5); margin-top:1rem; max-width:520px; font-size:1.05rem; line-height:1.7;">Quick answers to the questions we receive most often from clients, procurement officers and partners.</p>
+      </div>
+      <div class="faq-grid reveal" style="transition-delay:0.1s">
+        <div class="faq-card">
+          <div class="faq-icon"><i class="fas fa-map-pin"></i></div>
+          <h3>What areas do you serve?</h3>
+          <p>We primarily operate across the Northern Cape — Kuruman, Kathu, Hotazel and surrounding areas. We also undertake projects throughout South Africa on a case-by-case basis for qualified opportunities.</p>
+        </div>
+        <div class="faq-card">
+          <div class="faq-icon"><i class="fas fa-file-invoice"></i></div>
+          <h3>Do you respond to tender opportunities?</h3>
+          <p>Absolutely. We actively participate in public and private sector tenders. Submit tender documentation to info@refbeeconsulting.co.za with your reference number clearly indicated in the subject line.</p>
+        </div>
+        <div class="faq-card">
+          <div class="faq-icon"><i class="fas fa-calendar-check"></i></div>
+          <h3>What is your typical project turnaround?</h3>
+          <p>Timelines depend on scope and complexity. We pride ourselves on on-time delivery and will provide a detailed project schedule during the consultation phase. Contact us for a project-specific timeline.</p>
+        </div>
+        <div class="faq-card">
+          <div class="faq-icon"><i class="fas fa-award"></i></div>
+          <h3>Are you B-BBEE compliant?</h3>
+          <p>Yes. Refbee Consulting is a Level 2 B-BBEE Contributor and 100% Black Female Owned. We can provide our B-BBEE certificate and all supporting compliance documentation upon request.</p>
+        </div>
+        <div class="faq-card">
+          <div class="faq-icon"><i class="fas fa-hard-hat"></i></div>
+          <h3>What CIDB grading do you hold?</h3>
+          <p>We are graded at CIDB 3GB PE, 5SQ PE, 6CE PE and 1EP PE — covering General Building, Specialist Works, Civil Engineering and Electrical Engineering. Our full CIDB grading certificate is available on request.</p>
+        </div>
+        <div class="faq-card">
+          <div class="faq-icon"><i class="fas fa-handshake"></i></div>
+          <h3>Do you offer sub-contracting partnerships?</h3>
+          <p>Yes — Refbee Consulting actively participates in sub-contracting arrangements with major contractors and development trusts. Contact us to discuss partnership and joint venture opportunities.</p>
+        </div>
+        <div class="faq-card">
+          <div class="faq-icon"><i class="fas fa-truck"></i></div>
+          <h3>Can you supply materials only?</h3>
+          <p>Yes. Our supply and delivery service operates independently of construction contracts. We supply building materials, fencing, tiles and engineering consumables across Northern Cape — contact us for a quotation.</p>
+        </div>
+        <div class="faq-card">
+          <div class="faq-icon"><i class="fas fa-clock"></i></div>
+          <h3>How quickly will you respond to my inquiry?</h3>
+          <p>We aim to respond to all inquiries within 24 business hours. For urgent matters, call us directly on 076 425 4414 or 071 302 7257 for immediate assistance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERT STRIP -->
+  <div class="cert-section">
+    <div class="cert-inner reveal">
+      <div class="cert-pill"><i class="fas fa-certificate"></i> B-BBEE Level 2 Contributor</div>
+      <div class="cert-pill"><i class="fas fa-hard-hat"></i> CIDB 3GB PE</div>
+      <div class="cert-pill"><i class="fas fa-hard-hat"></i> CIDB 5SQ PE</div>
+      <div class="cert-pill"><i class="fas fa-hard-hat"></i> CIDB 6CE PE</div>
+      <div class="cert-pill"><i class="fas fa-bolt"></i> CIDB 1EP PE</div>
+      <div class="cert-pill"><i class="fas fa-home"></i> NHBRC Registered</div>
+      <div class="cert-pill"><i class="fas fa-database"></i> CSD Registered</div>
+      <div class="cert-pill"><i class="fas fa-check-circle"></i> Letter of Good Standing</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">REF<span>BEE</span> CONSULTING</div>
+      <div class="footer-copy">© 2025 Refbee Consulting — Kuruman, Northern Cape. All rights reserved.</div>
+      <div class="footer-badge"><i class="fas fa-award"></i> B-BBEE Level 2</div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.faq-card').forEach((c, i) => c.style.transitionDelay = `${i * 0.07}s`);
+    document.querySelectorAll('.cert-pill').forEach((c, i) => c.style.transitionDelay = `${i * 0.05}s`);
+    document.querySelectorAll('.channel-card').forEach((c, i) => c.style.transitionDelay = `${i * 0.08}s`);
+
+    // Submit feedback
+    document.getElementById('submitBtn').addEventListener('click', function() {
+      this.innerHTML = '<i class="fas fa-check" style="margin-right:0.5rem"></i> Message Sent!';
+      this.style.background = 'linear-gradient(135deg, #16a34a, #15803d)';
+      setTimeout(() => {
+        this.innerHTML = '<i class="fas fa-paper-plane" style="margin-right:0.5rem"></i> Send Message';
+        this.style.background = '';
+      }, 3000);
+    });
+
+    // Live business hours highlight
+    const now = new Date();
+    const day = now.getDay(); // 0=Sun, 6=Sat
+    const hour = now.getHours();
+    const isOpen = day >= 1 && day <= 5 && hour >= 8 && hour < 17;
+    const badge = document.querySelector('.hours-badge');
+    if (badge && isOpen) {
+      badge.style.background = 'rgba(34,197,94,0.15)';
+      badge.style.borderColor = 'rgba(34,197,94,0.35)';
+      badge.innerHTML = '<span class="live-dot" style="background:var(--green)"></span> Currently Open · 08:00–17:00';
+    }
+  </script>
+</body>
+</html>
