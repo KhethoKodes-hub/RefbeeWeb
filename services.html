@@ -45,7 +45,7 @@
 
     /* HERO */
     .hero { position: relative; height: 75vh; min-height: 580px; display: flex; align-items: center; overflow: hidden; }
-    .hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1800&q=80'); background-size: cover; background-position: center 40%; filter: brightness(0.28) saturate(0.7); animation: heroZoom 14s ease-in-out infinite alternate; }
+    .hero-bg { position: absolute; inset: 0; background-image: url('./assets/civ.png'); background-size: cover; background-position: center 40%; filter: brightness(0.28) saturate(0.7); animation: heroZoom 14s ease-in-out infinite alternate; }
     @keyframes heroZoom { from { transform: scale(1.04); } to { transform: scale(1.1); } }
     .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(6,15,30,0.93) 0%, rgba(13,31,60,0.72) 50%, rgba(26,79,160,0.2) 100%); }
     .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px); background-size: 60px 60px; }
@@ -240,8 +240,7 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="services.html" class="active">Services</a></li>
-        <li><a href="index.html#references">Projects</a></li>
-        <li><a href="index.html#contact" class="nav-cta">Get a Quote</a></li>
+        <li><a href="contact.html" class="nav-cta">Get a Quote</a></li>
       </ul>
     </div>
   </nav>
@@ -268,8 +267,8 @@
       </h1>
       <p class="hero-sub">From heavy civil works and mining support to precision fencing, electrical installations and reliable supply chains — Refbee delivers across every discipline.</p>
       <div class="hero-actions">
-        <a href="#core-services" class="btn-primary"><i class="fas fa-hard-hat"></i> Our Services</a>
-        <a href="#quote" class="btn-ghost"><i class="fas fa-file-alt"></i> Request a Quote</a>
+        <a href="services.html" class="btn-primary"><i class="fas fa-hard-hat"></i> Our Services</a>
+        <a href="contact.html" class="btn-ghost"><i class="fas fa-file-alt"></i> Request a Quote</a>
       </div>
     </div>
     <div class="hero-stats">
@@ -312,7 +311,7 @@
 
         <!-- Construction — WIDE -->
         <div class="core-card wide">
-          <div class="core-bg" style="background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=80');"></div>
+          <div class="core-bg" style="background-image: url('./assets/construct3.png');"></div>
           <div class="core-overlay"></div>
           <div class="core-arrow"><i class="fas fa-arrow-right"></i></div>
           <div class="core-content">
@@ -332,7 +331,7 @@
 
         <!-- Mining -->
         <div class="core-card">
-          <div class="core-bg" style="background-image: url('https://images.unsplash.com/photo-1464490983897-80b8ad210b91?w=900&q=80');"></div>
+          <div class="core-bg" style="background-image: url('./assets/khumani.png');"></div>
           <div class="core-overlay"></div>
           <div class="core-arrow"><i class="fas fa-arrow-right"></i></div>
           <div class="core-content">
@@ -350,7 +349,7 @@
 
         <!-- Civil Works -->
         <div class="core-card">
-          <div class="core-bg" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80');"></div>
+          <div class="core-bg" style="background-image: url('./assets/civ2.png');"></div>
           <div class="core-overlay"></div>
           <div class="core-arrow"><i class="fas fa-arrow-right"></i></div>
           <div class="core-content">
@@ -368,7 +367,7 @@
 
         <!-- Fencing -->
         <div class="core-card">
-          <div class="core-bg" style="background-image: url('https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=900&q=80');"></div>
+          <div class="core-bg" style="background-image: url('./assets/fence2.png');"></div>
           <div class="core-overlay"></div>
           <div class="core-arrow"><i class="fas fa-arrow-right"></i></div>
           <div class="core-content">
@@ -386,7 +385,7 @@
 
         <!-- Electrical -->
         <div class="core-card">
-          <div class="core-bg" style="background-image: url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=900&q=80');"></div>
+          <div class="core-bg" style="background-image: url('./assets/electrical3.png');"></div>
           <div class="core-overlay"></div>
           <div class="core-arrow"><i class="fas fa-arrow-right"></i></div>
           <div class="core-content">
@@ -402,8 +401,8 @@
         </div>
 
         <!-- Plant Hire & Supply — WIDE -->
-        <div class="core-card wide">
-          <div class="core-bg" style="background-image: url('https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?w=1200&q=80');"></div>
+          <div class="core-card wide">
+            <div class="core-bg" style="background-image: url('./assets/heavy.png');"></div>
           <div class="core-overlay"></div>
           <div class="core-arrow"><i class="fas fa-arrow-right"></i></div>
           <div class="core-content">
@@ -509,7 +508,7 @@
 
         <div class="highlight-card">
           <div class="highlight-img-wrap">
-            <img class="highlight-img" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&q=80" alt="Khumani Mine">
+            <img class="highlight-img" src="assets/khumani03.jpg" alt="Khumani Mine">
           </div>
           <div class="highlight-body">
             <div class="highlight-badge"><i class="fas fa-gem"></i> Mining</div>
@@ -521,7 +520,7 @@
 
         <div class="highlight-card">
           <div class="highlight-img-wrap">
-            <img class="highlight-img" src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600&q=80" alt="South32 Mamathwan Fencing">
+            <img class="highlight-img" src="assets/fencing2.png" alt="South32 Mamathwan Fencing">
           </div>
           <div class="highlight-body">
             <div class="highlight-badge"><i class="fas fa-gem"></i> Mining</div>
@@ -533,7 +532,7 @@
 
         <div class="highlight-card">
           <div class="highlight-img-wrap">
-            <img class="highlight-img" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&q=80" alt="Rural Water Programme">
+            <img class="highlight-img" src="assets/rwater.png" alt="Rural Water Programme">
           </div>
           <div class="highlight-body">
             <div class="highlight-badge"><i class="fas fa-city"></i> Municipality</div>
@@ -545,7 +544,7 @@
 
         <div class="highlight-card">
           <div class="highlight-img-wrap">
-            <img class="highlight-img" src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&q=80" alt="Cyber Lab Conversion">
+            <img class="highlight-img" src="assets/computer lab.png" alt="Cyber Lab Conversion">
           </div>
           <div class="highlight-body">
             <div class="highlight-badge"><i class="fas fa-landmark"></i> Development Trust</div>
